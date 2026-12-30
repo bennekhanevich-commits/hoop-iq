@@ -2,7 +2,9 @@
 
 Free, ad-free basketball games for phone and computer: 11 games, 4 difficulties, a daily challenge and a 3D arena.
 
-**Play it:** https://claude.ai/artifact/TqNbU1f1RoraTmF8e5UBVT
+**Play it:** https://bennekhanevich-commits.github.io/hoop-iq/
+
+On Android, open it in Chrome and choose **Add to Home screen** or **Install app** to use it like an app. After the first visit it also works offline (player photos appear offline once you have seen them).
 
 ## The games
 
