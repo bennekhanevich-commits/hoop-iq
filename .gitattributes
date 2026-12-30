@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.webp binary
+*.zip binary
+index.html linguist-generated
+Hoop-IQ.html linguist-generated

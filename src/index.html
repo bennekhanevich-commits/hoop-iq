@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hoop IQ</title>
+<meta name="claude:search" content="Hoop IQ is an ad-free basketball games site with endless trivia quizzes, stat-math challenges, guess-the-jersey-number with real player photos, team colors, who-am-I clues, a timeline, a silhouette jump-shot guessing game, rarity-based deep cuts, connections puzzles, a timing-based shooting game and a rapid-fire true-or-false blitz. Players pick a game and a difficulty from Rookie to Legend, earn XP, level up to unlock harder modes, or buy unlocks in a shop. It looks like a night-time gym poster with a glowing hoop, hardwood floor and orange ball.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/*{{styles}}*/
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#play"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ff6b1a"/><path d="M2 20h36M20 2v36M7 7c8 6 8 20 0 26M33 7c-8 6-8 20 0 26" stroke="#17110d" stroke-width="2.2" fill="none"/></svg>Hoop IQ</a>
+  <div class="lvl"><span class="badge" id="lv">LV 1</span><div class="bar"><i id="xpb"></i></div><span id="xpt" style="font-size:14px;color:#bba894"></span></div>
+  <nav><a href="#play">Play</a><a href="#shop">Shop</a><a href="#levels">Levels</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Endless hoops.<br><span>Zero ads.</span></h1>
+    <p>Pick a game, pick your difficulty and play as long as you like. Every round is freshly generated, so the questions never run out.</p>
+    <div class="pills"><span>11 games</span><span>4 difficulties</span><span>Level up to unlock</span><span>No ads, ever</span></div>
+    <button class="big" id="heroGo">Play now</button>
+  </div>
+  <svg viewBox="0 0 520 380" aria-label="A basketball dropping through a glowing hoop over a hardwood floor">
+    <defs><radialGradient id="glow" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ff9a4d" stop-opacity=".55"/><stop offset="1" stop-color="#ff6b1a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2a25c"/><stop offset="1" stop-color="#a8642b"/></linearGradient></defs>
+    <circle cx="300" cy="140" r="190" fill="url(#glow)"/>
+    <path d="M0 300 L520 270 L520 380 L0 380Z" fill="url(#fl)"/>
+    <g stroke="#8a4f20" stroke-width="1.5" opacity=".6"><path d="M60 297 L40 380M140 292 L125 380M220 288 L210 380M300 283 L295 380M380 279 L380 380M460 274 L465 380"/></g>
+    <path d="M90 380 Q300 300 520 330" stroke="#fff" stroke-opacity=".7" stroke-width="4" fill="none"/>
+    <rect x="388" y="40" width="10" height="250" fill="#3a2e25"/>
+    <rect x="300" y="40" width="160" height="104" rx="6" fill="#fffaf2" stroke="#d9cbb6" stroke-width="4"/>
+    <rect x="350" y="78" width="60" height="44" fill="none" stroke="#ff6b1a" stroke-width="4"/>
+    <ellipse cx="330" cy="140" rx="52" ry="11" fill="none" stroke="#ff6b1a" stroke-width="6"/>
+    <path d="M280 142 L292 196 M298 146 L304 200 M318 149 L318 202 M342 149 L336 202 M362 146 L350 200 M380 142 L366 196 M292 196 Q330 210 366 196" stroke="#fff" stroke-width="2.5" fill="none" opacity=".9"/>
+    <path d="M284 158 Q330 172 376 158 M288 178 Q330 190 372 178" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>
+    <g transform="translate(250 92) rotate(-20)"><circle r="38" fill="#ff6b1a"/><circle r="38" fill="none" stroke="#7a2f05" stroke-width="2"/><path d="M-38 0H38M0-38V38M-27-27c12 10 12 44 0 54M27-27c-12 10-12 44 0 54" stroke="#3a1602" stroke-width="2.5" fill="none"/><ellipse cx="-12" cy="-16" rx="10" ry="6" fill="#fff" opacity=".25"/></g>
+    <path d="M120 60 q60 -40 110 10" stroke="#ff9a4d" stroke-width="3" stroke-dasharray="4 10" fill="none" stroke-linecap="round"/>
+    <g fill="#fff" opacity=".8"><circle cx="70" cy="40" r="2"/><circle cx="150" cy="120" r="1.5"/><circle cx="40" cy="190" r="2"/><circle cx="480" cy="30" r="1.5"/><circle cx="200" cy="30" r="1.5"/></g>
+  </svg>
+</div></div>
+
+<section id="play"><div class="wrap">
+  <div class="daily" id="daily"></div>
+  <h2>Choose your game</h2>
+  <p class="lead">Locked games open when you reach the level shown, or you can unlock them right away in the shop.</p>
+  <div class="grid" id="games"></div>
+  <div class="diffs" id="diffs"></div>
+  <div class="go"><button class="big" id="start">Start game</button><span id="pick"></span></div>
+</div></section>
+
+<section id="stage"><div class="wrap" id="stageIn"></div></section>
+
+<section id="shop"><div class="wrap">
+  <h2>Shop</h2>
+  <p class="lead">Skip the grind and unlock what you want. One-time prices, no subscriptions, no ads.</p>
+  <div class="items" id="items"></div>
+  <p style="margin-top:20px"><button class="ghost" id="redeem">Have a code?</button></p>
+</div></section>
+
+<section id="levels"><div class="wrap">
+  <h2>Level road</h2>
+  <p class="lead">Every correct answer and every made shot earns XP. Harder difficulties pay more: Pro ×1.5, All-Star ×2, Legend ×3.</p>
+  <div class="levels" id="road"></div>
+</div></section>
+
+<footer><div class="wrap">Hoop IQ · Free to play, no ads. Your progress is saved in this browser. Hoop IQ is a fan-made game and is not affiliated with any league or team.<details id="credits"><summary>Photo credits</summary><p>Player photos come from Wikimedia Commons and are used under their free licenses (Creative Commons or public domain). Some are cropped.</p><ul id="credlist"></ul></details></div></footer>
+
+<dialog id="dlg"><h3 id="dT"></h3><p id="dB"></p><div class="row" id="dR"></div></dialog>
+<dialog id="cd"><h3>Redeem a code</h3><form id="cf"><label for="ci">Code</label><input id="ci" autocomplete="off" spellcheck="false" style="display:block;width:100%;font:16px Barlow,sans-serif;padding:12px;margin-top:6px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-transform:uppercase"><p id="cm" style="min-height:1.5em;margin:8px 0 0;font-weight:700"></p><div class="row"><button type="button" class="ghost" id="cx">Cancel</button><button class="big">Redeem</button></div></form></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/*{{scripts}}*/
+}
+</script>
+</body>
+</html>

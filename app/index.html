@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hoop IQ</title>
+<meta name="claude:search" content="Hoop IQ is an ad-free basketball games site with endless trivia quizzes, stat-math challenges, a timing-based shooting game and a rapid-fire true-or-false blitz. Players pick a game and a difficulty from Rookie to Legend, earn XP, level up to unlock harder modes, or buy unlocks in a shop. It looks like a night-time gym poster with a glowing hoop, hardwood floor and orange ball.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#17110d">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf4e8,#15110e);--ink:light-dark(#1a1410,#f6ecdf);--soft:light-dark(#6d5a48,#bba894);--card:light-dark(#fff,#211a15);--line:light-dark(#ead9bf,#3a2e25);--or:#ff6b1a;--or2:#e2520a;--gym:#17110d;--wood:#d99a55;--ok:#1f9d55;--bad:#d7263d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(32px,5vw,46px)}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:var(--gym);color:#f6ecdf;border-bottom:3px solid var(--or)}
+header .wrap{display:flex;align-items:center;gap:16px;padding-block:10px;flex-wrap:wrap}
+.logo{font-family:Anton,sans-serif;font-size:26px;display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none}
+nav{display:flex;gap:6px;margin-left:auto}
+nav a{color:#f6ecdf;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:600}
+nav a:hover{background:#2c211a}
+.lvl{display:flex;align-items:center;gap:10px;font-weight:700}
+.lvl .badge{background:var(--or);color:#fff;border-radius:999px;padding:2px 12px;font-family:Anton,sans-serif;font-size:18px}
+.bar{width:120px;height:10px;background:#3a2e25;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or);width:0;transition:width .5s}
+.hero{background:radial-gradient(ellipse at 70% 30%,#4a2a14 0,#17110d 60%);color:#f6ecdf;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-block:36px 0}
+.hero h1{font-size:clamp(44px,7vw,84px);color:#fff}
+.hero h1 span{color:var(--or)}
+.hero p{font-size:19px;max-width:30em;color:#e9d9c5}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}
+.pills span{border:1px solid #5a4636;border-radius:999px;padding:4px 14px;font-weight:600;font-size:15px}
+.hero svg{width:100%;height:auto;display:block}
+.big{background:var(--or);color:#fff;font-weight:700;font-size:19px;padding:14px 28px;box-shadow:0 6px 0 var(--or2)}
+.big:hover{filter:brightness(1.07)}.big:active{transform:translateY(3px);box-shadow:0 3px 0 var(--or2)}
+.big:disabled{opacity:.5;cursor:not-allowed}
+section{padding:48px 0;scroll-margin-top:60px}
+.lead{color:var(--soft);margin:8px 0 24px;max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.game{position:relative;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.game svg{display:block;width:100%;height:120px;background:#231914}
+.game .t{padding:14px 16px 16px}
+.game h3{font-size:26px}
+.game p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.game.sel,.diff.sel{border-color:var(--or);box-shadow:0 0 0 3px color-mix(in srgb,var(--or) 35%,transparent)}
+.lock{position:absolute;top:10px;right:10px;background:#000c;color:#fff;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.game.locked svg,.diff.locked .dn{opacity:.45}
+.diffs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;margin-top:28px}
+.diff{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;text-align:left;padding:12px 16px;position:relative}
+.diff .dn{font-family:Anton,sans-serif;font-size:24px;display:block}
+.diff small{color:var(--soft);font-size:14px}
+.diff .lock{top:8px;right:8px;font-size:13px}
+.go{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}
+.go span{color:var(--soft)}
+#stage{background:var(--gym);color:#f6ecdf;display:none}
+#stage.on{display:block}
+.sh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.sh h2{font-size:34px;color:#fff}
+.chip{background:#2c211a;border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px}
+.chip.o{background:var(--or);color:#fff}
+.sh .x{margin-left:auto;background:#2c211a;color:#f6ecdf}
+.qbox{max-width:760px}
+.q{font-size:clamp(21px,3vw,27px);font-weight:700;margin:6px 0 18px;line-height:1.3}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.opt{background:#2c211a;color:#f6ecdf;text-align:left;font-size:18px;font-weight:600;border:2px solid #3d2f25;padding:14px 16px}
+.opt:hover:not(:disabled){border-color:var(--or)}
+.opt.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.badx{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.timer{height:8px;background:#2c211a;border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.timer i{display:block;height:100%;background:var(--or);width:100%}
+.fb{min-height:28px;margin-top:14px;font-weight:700}
+.tf{display:flex;gap:12px;margin-top:8px}
+.tf button{flex:1;font-size:22px;font-weight:700;padding:18px;color:#fff}
+.tf .t{background:var(--ok)}.tf .f{background:var(--bad)}
+canvas{width:100%;max-width:820px;display:block;border-radius:16px;background:#231914;touch-action:manipulation}
+.res{text-align:center;padding:24px 0}
+.res .score{font-family:Anton,sans-serif;font-size:clamp(64px,12vw,110px);color:var(--or);line-height:1}
+.res p{color:#e9d9c5}
+.res .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.ghost{background:#2c211a;color:#f6ecdf}
+#shop{background:var(--or);color:#1a0d04}
+#shop .lead{color:#3b1a06}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.item{background:#fff;color:#1a1410;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.item.best{background:var(--gym);color:#f6ecdf}
+.item h3{font-size:24px}
+.item .pr{font-family:Anton,sans-serif;font-size:40px;line-height:1}
+.item p{margin:0;font-size:15px;flex:1}
+.item button{background:var(--gym);color:#fff;font-weight:700;margin-top:8px}
+.item.best button{background:var(--or)}
+.item .own{font-weight:700;color:var(--ok);margin-top:8px;min-height:44px;display:flex;align-items:center}
+.levels{display:grid;gap:8px;max-width:640px}
+.levels div{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.levels b{font-family:Anton,sans-serif;font-weight:400;font-size:20px;min-width:4.5em;color:var(--or)}
+footer{background:var(--gym);color:#bba894;padding:28px 0;font-size:15px}
+dialog{border:0;border-radius:18px;padding:24px;max-width:440px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#000a}
+dialog h3{font-size:28px;margin-bottom:8px}
+dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--or);color:#fff;font-weight:700;padding:12px 20px;border-radius:12px;z-index:50;display:none}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.bar{width:70px}nav{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#play"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ff6b1a"/><path d="M2 20h36M20 2v36M7 7c8 6 8 20 0 26M33 7c-8 6-8 20 0 26" stroke="#17110d" stroke-width="2.2" fill="none"/></svg>Hoop IQ</a>
+  <div class="lvl"><span class="badge" id="lv">LV 1</span><div class="bar"><i id="xpb"></i></div><span id="xpt" style="font-size:14px;color:#bba894"></span></div>
+  <nav><a href="#play">Play</a><a href="#shop">Shop</a><a href="#levels">Levels</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Endless hoops.<br><span>Zero ads.</span></h1>
+    <p>Pick a game, pick your difficulty and play as long as you like. Every round is freshly generated, so the questions never run out.</p>
+    <div class="pills"><span>4 games</span><span>4 difficulties</span><span>Level up to unlock</span><span>No ads, ever</span></div>
+    <button class="big" id="heroGo">Play now</button>
+  </div>
+  <svg viewBox="0 0 520 380" aria-label="A basketball dropping through a glowing hoop over a hardwood floor">
+    <defs><radialGradient id="glow" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ff9a4d" stop-opacity=".55"/><stop offset="1" stop-color="#ff6b1a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2a25c"/><stop offset="1" stop-color="#a8642b"/></linearGradient></defs>
+    <circle cx="300" cy="140" r="190" fill="url(#glow)"/>
+    <path d="M0 300 L520 270 L520 380 L0 380Z" fill="url(#fl)"/>
+    <g stroke="#8a4f20" stroke-width="1.5" opacity=".6"><path d="M60 297 L40 380M140 292 L125 380M220 288 L210 380M300 283 L295 380M380 279 L380 380M460 274 L465 380"/></g>
+    <path d="M90 380 Q300 300 520 330" stroke="#fff" stroke-opacity=".7" stroke-width="4" fill="none"/>
+    <rect x="388" y="40" width="10" height="250" fill="#3a2e25"/>
+    <rect x="300" y="40" width="160" height="104" rx="6" fill="#fffaf2" stroke="#d9cbb6" stroke-width="4"/>
+    <rect x="350" y="78" width="60" height="44" fill="none" stroke="#ff6b1a" stroke-width="4"/>
+    <ellipse cx="330" cy="140" rx="52" ry="11" fill="none" stroke="#ff6b1a" stroke-width="6"/>
+    <path d="M280 142 L292 196 M298 146 L304 200 M318 149 L318 202 M342 149 L336 202 M362 146 L350 200 M380 142 L366 196 M292 196 Q330 210 366 196" stroke="#fff" stroke-width="2.5" fill="none" opacity=".9"/>
+    <path d="M284 158 Q330 172 376 158 M288 178 Q330 190 372 178" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>
+    <g transform="translate(250 92) rotate(-20)"><circle r="38" fill="#ff6b1a"/><circle r="38" fill="none" stroke="#7a2f05" stroke-width="2"/><path d="M-38 0H38M0-38V38M-27-27c12 10 12 44 0 54M27-27c-12 10-12 44 0 54" stroke="#3a1602" stroke-width="2.5" fill="none"/><ellipse cx="-12" cy="-16" rx="10" ry="6" fill="#fff" opacity=".25"/></g>
+    <path d="M120 60 q60 -40 110 10" stroke="#ff9a4d" stroke-width="3" stroke-dasharray="4 10" fill="none" stroke-linecap="round"/>
+    <g fill="#fff" opacity=".8"><circle cx="70" cy="40" r="2"/><circle cx="150" cy="120" r="1.5"/><circle cx="40" cy="190" r="2"/><circle cx="480" cy="30" r="1.5"/><circle cx="200" cy="30" r="1.5"/></g>
+  </svg>
+</div></div>
+
+<section id="play"><div class="wrap">
+  <h2>Choose your game</h2>
+  <p class="lead">Locked games open when you reach the level shown, or you can unlock them right away in the shop.</p>
+  <div class="grid" id="games"></div>
+  <div class="diffs" id="diffs"></div>
+  <div class="go"><button class="big" id="start">Start game</button><span id="pick"></span></div>
+</div></section>
+
+<section id="stage"><div class="wrap" id="stageIn"></div></section>
+
+<section id="shop"><div class="wrap">
+  <h2>Shop</h2>
+  <p class="lead">Skip the grind and unlock what you want. One-time prices, no subscriptions, no ads.</p>
+  <div class="items" id="items"></div>
+  <p style="margin-top:20px"><button class="ghost" id="redeem">Have a code?</button></p>
+</div></section>
+
+<section id="levels"><div class="wrap">
+  <h2>Level road</h2>
+  <p class="lead">Every correct answer and every made shot earns XP. Harder difficulties pay more: Pro ×1.5, All-Star ×2, Legend ×3.</p>
+  <div class="levels" id="road"></div>
+</div></section>
+
+<footer><div class="wrap">Hoop IQ · Free to play, no ads. Your progress is saved in this browser. Hoop IQ is a fan-made game and is not affiliated with any league or team.</div></footer>
+
+<dialog id="dlg"><h3 id="dT"></h3><p id="dB"></p><div class="row" id="dR"></div></dialog>
+<dialog id="cd"><h3>Redeem a code</h3><form id="cf"><label for="ci">Code</label><input id="ci" autocomplete="off" spellcheck="false" style="display:block;width:100%;font:16px Barlow,sans-serif;padding:12px;margin-top:6px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-transform:uppercase"><p id="cm" style="min-height:1.5em;margin:8px 0 0;font-weight:700"></p><div class="row"><button type="button" class="ghost" id="cx">Cancel</button><button class="big">Redeem</button></div></form></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ======== SETUP: paste your Stripe Payment Link for each item here ========
+   Create them at dashboard.stripe.com > Payment Links. In each link's
+   "After payment" setting, redirect to this page's URL ending in #paid-<id>
+   (for example #paid-all). Leave a link empty to show "coming soon". */
+const PAY={shooter:'',blitz:'',allstar:'',legend:'',all:''};
+
+const DIFFS=[
+  {id:'rookie',n:'Rookie',d:'Learn the basics',lv:1,m:1},
+  {id:'pro',n:'Pro',d:'Real fan knowledge',lv:1,m:1.5},
+  {id:'allstar',n:'All-Star',d:'Records and rules',lv:5,m:2},
+  {id:'legend',n:'Legend',d:'Deep cuts, fast clock',lv:12,m:3}];
+const GAMES=[
+  {id:'trivia',n:'Trivia Quiz',d:'10 questions on players, history and rules.',lv:1,art:'q'},
+  {id:'math',n:'Stat Math',d:'Box-score maths against the clock. Infinite questions.',lv:1,art:'m'},
+  {id:'shooter',n:'Shot Clock',d:'Time your release in the green zone. 10 shots.',lv:3,art:'s'},
+  {id:'blitz',n:'True or False Blitz',d:'45 seconds. Build a streak for bonus points.',lv:8,art:'b'}];
+const ITEMS=[
+  {id:'shooter',n:'Shot Clock',p:'$0.99',d:'Unlock the shooting game now.'},
+  {id:'blitz',n:'Blitz',p:'$1.49',d:'Unlock True or False Blitz now.'},
+  {id:'allstar',n:'All-Star mode',p:'$0.99',d:'Unlock All-Star difficulty in every game.'},
+  {id:'legend',n:'Legend mode',p:'$1.99',d:'Unlock the hardest difficulty in every game.'},
+  {id:'all',n:'All Access',p:'$3.99',d:'Every game and every difficulty, forever. Best value.',best:1}];
+
+/* ---------- trivia bank: [difficulty 0-3, question, right, wrong, wrong, wrong] ---------- */
+const T=[
+[0,'How many players does each team have on the court at once?','5','4','6','7'],
+[0,'How many points is a made shot from behind the three-point line?','3','2','4','1'],
+[0,'How many points is a made free throw worth?','1','2','3','0'],
+[0,'How high off the floor is a regulation rim?','10 feet','8 feet','12 feet','9 feet'],
+[0,'Who invented basketball?','James Naismith','Abner Doubleday','Walter Camp','William Morgan'],
+[0,'Taking too many steps while holding the ball is called…','Traveling','Goaltending','Charging','Backcourt'],
+[0,'Dribbling, stopping, then dribbling again is called…','Double dribble','Traveling','Goaltending','Shot clock violation'],
+[0,'Double figures in three stat categories in one game is a…','Triple-double','Double-double','Hat trick','Grand slam'],
+[0,'How long is the NBA shot clock?','24 seconds','30 seconds','35 seconds','20 seconds'],
+[0,'How many teams are in the NBA?','30','28','32','26'],
+[0,'Michael Jordan won all six of his titles with which team?','Chicago Bulls','Washington Wizards','Detroit Pistons','New York Knicks'],
+[0,'The painted area under the basket is usually called…','The paint','The wing','The perimeter','The backcourt'],
+[0,'A player who runs into a set defender commits a…','Charge','Block','Travel','Screen'],
+[1,'In what year was basketball invented?','1891','1876','1904','1923'],
+[1,'How long is an NBA quarter?','12 minutes','10 minutes','15 minutes','20 minutes'],
+[1,'How long is an NBA overtime period?','5 minutes','3 minutes','10 minutes','12 minutes'],
+[1,'How many personal fouls before a player fouls out of an NBA game?','6','5','4','7'],
+[1,'How long is a quarter in FIBA international games?','10 minutes','12 minutes','8 minutes','15 minutes'],
+[1,'Which country is Dirk Nowitzki from?','Germany','Austria','Netherlands','Switzerland'],
+[1,'Which country is Giannis Antetokounmpo from?','Greece','Italy','Turkey','Cyprus'],
+[1,'Which country is Nikola Jokić from?','Serbia','Croatia','Slovenia','Montenegro'],
+[1,'Which country is Yao Ming from?','China','Japan','South Korea','Taiwan'],
+[1,'Kobe Bryant played his whole NBA career for which team?','Los Angeles Lakers','Charlotte Hornets','Boston Celtics','LA Clippers'],
+[1,'Who was the No. 1 pick in the 2003 NBA Draft?','LeBron James','Carmelo Anthony','Dwyane Wade','Chris Bosh'],
+[1,'The 1992 Olympic "Dream Team" played in which city?','Barcelona','Atlanta','Seoul','Sydney'],
+[1,'How many seconds may an offensive player stay in the lane in the NBA?','3','5','2','8'],
+[1,'Who holds the NBA record for career three-pointers made?','Stephen Curry','Ray Allen','James Harden','Reggie Miller'],
+[1,'Touching the ball on its way down toward the basket is called…','Goaltending','Charging','Carrying','Over the back'],
+[2,'How many points did Wilt Chamberlain score in one game in 1962?','100','81','92','73'],
+[2,'How many points did Kobe Bryant score in his best game?','81','73','100','70'],
+[2,'How many championships did Bill Russell win as a player?','11','9','8','13'],
+[2,'Who holds the NBA record for career assists?','John Stockton','Magic Johnson','Chris Paul','Jason Kidd'],
+[2,'Who holds the NBA record for career steals?','John Stockton','Michael Jordan','Gary Payton','Chris Paul'],
+[2,'Who holds the NBA record for career rebounds?','Wilt Chamberlain','Bill Russell','Moses Malone','Kareem Abdul-Jabbar'],
+[2,'Who holds the NBA record for career blocks?','Hakeem Olajuwon','Dikembe Mutombo','Mark Eaton','Kareem Abdul-Jabbar'],
+[2,'Kareem Abdul-Jabbar\'s signature shot was the…','Skyhook','Dream Shake','Finger roll','Fadeaway'],
+[2,'Hakeem Olajuwon\'s famous post move was called the…','Dream Shake','Skyhook','Eurostep','Shimmy'],
+[2,'How long is an NBA court?','94 feet','84 feet','100 feet','90 feet'],
+[2,'How far is the free-throw line from the backboard?','15 feet','12 feet','18 feet','13 feet'],
+[2,'How many seconds does an NBA team have to cross half court?','8','10','5','6'],
+[2,'In which season did the NBA first use the three-point line?','1979–80','1967–68','1985–86','1972–73'],
+[2,'Which country is Victor Wembanyama from?','France','Belgium','Spain','Canada'],
+[2,'Which coach led the Chicago Bulls to six titles?','Phil Jackson','Pat Riley','Red Auerbach','Gregg Popovich'],
+[3,'What was Wilt Chamberlain\'s scoring average in 1961–62?','50.4','44.8','38.6','47.2'],
+[3,'How far is the NBA three-point line in the corners?','22 feet','23 ft 9 in','21 feet','20 ft 6 in'],
+[3,'How far is the NBA three-point line at the top of the arc?','23 ft 9 in','22 feet','25 feet','24 ft 6 in'],
+[3,'Under what name did the NBA begin in 1946?','Basketball Association of America','American Basketball Association','National Basketball League','Continental Basketball League'],
+[3,'In what year did the WNBA play its first season?','1997','1996','1999','2001'],
+[3,'Who was the first NBA player to reach 40,000 career points?','LeBron James','Kareem Abdul-Jabbar','Karl Malone','Kobe Bryant'],
+[3,'How many players per side were in Naismith\'s first game?','9','5','7','11'],
+[3,'Which Bulls season ended with a 72–10 record?','1995–96','1991–92','1997–98','1996–97'],
+[3,'Which season did the Warriors finish 73–9?','2015–16','2016–17','2014–15','2017–18'],
+[3,'Before LeBron passed it, Kareem\'s career points record was…','38,387','36,928','40,112','37,062']];
+
+/* ---------- helpers ---------- */
+const $=i=>document.getElementById(i);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='hoopiq.v1';
+let P={xp:0,own:[],best:{}};
+try{Object.assign(P,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){};window.claude?.hot?.snapshot?.(()=>P)};
+const need=l=>100+50*(l-1);
+function lvInfo(){let l=1,x=P.xp;while(x>=need(l)){x-=need(l);l++}return{l,x,n:need(l)}}
+const owns=id=>P.own.includes('all')||P.own.includes(id);
+const open=o=>lvInfo().l>=o.lv||owns(o.id);
+let sel={g:'trivia',d:'rookie'};
+
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+function dlg(title,body,btns){$('dT').textContent=title;$('dB').textContent=body;$('dR').innerHTML='';btns.forEach(b=>{const x=document.createElement(b.href?'a':'button');x.textContent=b.t;x.className=b.c||'ghost';if(b.href){x.href=b.href;x.target='_blank';x.rel='noopener';x.style.cssText='display:inline-flex;align-items:center;padding:10px 18px;border-radius:12px;text-decoration:none;font-weight:700'}x.onclick=()=>{$('dlg').close();b.f?.()};$('dR').append(x)});$('dlg').showModal()}
+
+function addXP(n){const before=lvInfo().l;P.xp+=Math.round(n);save();const a=lvInfo().l;if(a>before){const un=[...GAMES,...DIFFS].filter(o=>o.lv>before&&o.lv<=a).map(o=>o.n);toast('Level up! Level '+a+(un.length?' · Unlocked '+un.join(', '):''))}paint()}
+
+/* ---------- art ---------- */
+function art(k){
+  const ball='<g><circle r="20" fill="#ff6b1a"/><path d="M-20 0H20M0-20V20M-14-14c6 5 6 23 0 28M14-14c-6 5-6 23 0 28" stroke="#3a1602" stroke-width="1.6" fill="none"/></g>';
+  const s={q:'<text x="40" y="88" font-family="Anton" font-size="72" fill="#ff6b1a">?</text><rect x="100" y="30" width="170" height="16" rx="8" fill="#3d2f25"/><rect x="100" y="56" width="130" height="16" rx="8" fill="#3d2f25"/><rect x="100" y="82" width="150" height="16" rx="8" fill="#ff6b1a" opacity=".8"/><g transform="translate(300 64)">'+ball+'</g>',
+  m:'<text x="24" y="58" font-family="Anton" font-size="34" fill="#f6ecdf">3×3 + 2×2</text><text x="24" y="100" font-family="Anton" font-size="34" fill="#ff6b1a">= 13 PTS</text><g transform="translate(300 60)">'+ball+'</g>',
+  s:'<rect x="250" y="20" width="70" height="46" fill="#fffaf2"/><ellipse cx="270" cy="70" rx="24" ry="5" fill="none" stroke="#ff6b1a" stroke-width="4"/><path d="M60 100 Q160 -10 262 60" stroke="#ff9a4d" stroke-dasharray="4 8" fill="none" stroke-width="3"/><g transform="translate(60 92) scale(.8)">'+ball+'</g><rect x="20" y="108" width="200" height="8" rx="4" fill="#3d2f25"/><rect x="110" y="108" width="40" height="8" fill="#1f9d55"/>',
+  b:'<rect x="30" y="30" width="120" height="60" rx="12" fill="#1f9d55"/><text x="58" y="72" font-family="Anton" font-size="30" fill="#fff">TRUE</text><rect x="170" y="30" width="130" height="60" rx="12" fill="#d7263d"/><text x="194" y="72" font-family="Anton" font-size="30" fill="#fff">FALSE</text>'}[k];
+  return '<svg viewBox="0 0 340 120" aria-hidden="true" preserveAspectRatio="xMidYMid slice">'+s+'</svg>';
+}
+
+/* ---------- paint menus ---------- */
+function lockTxt(o){return open(o)?'':'<span class="lock">🔒 Level '+o.lv+'</span>'}
+function paint(){
+  const L=lvInfo();$('lv').textContent='LV '+L.l;$('xpb').style.width=(100*L.x/L.n)+'%';$('xpt').textContent=L.x+'/'+L.n+' XP';
+  $('games').innerHTML=GAMES.map(g=>'<button class="game'+(sel.g===g.id?' sel':'')+(open(g)?'':' locked')+'" data-g="'+g.id+'">'+art(g.art)+lockTxt(g)+'<div class="t"><h3>'+g.n+'</h3><p>'+g.d+(P.best[g.id]!=null?' Best: '+P.best[g.id]:'')+'</p></div></button>').join('');
+  $('diffs').innerHTML=DIFFS.map(d=>'<button class="diff'+(sel.d===d.id?' sel':'')+(open(d)?'':' locked')+'" data-d="'+d.id+'"><span class="dn">'+d.n+'</span><small>'+d.d+' · XP ×'+d.m+'</small>'+lockTxt(d)+'</button>').join('');
+  const g=GAMES.find(x=>x.id===sel.g),d=DIFFS.find(x=>x.id===sel.d);
+  $('pick').textContent=g.n+' on '+d.n;
+  $('items').innerHTML=ITEMS.map(i=>'<div class="item'+(i.best?' best':'')+'"><h3>'+i.n+'</h3><div class="pr">'+i.p+'</div><p>'+i.d+'</p>'+(owns(i.id)?'<div class="own">✓ Unlocked</div>':'<button data-buy="'+i.id+'">Buy '+i.p+'</button>')+'</div>').join('');
+  const marks=[...GAMES,...DIFFS].filter(o=>o.lv>1).sort((a,b)=>a.lv-b.lv);
+  let tot=0;const rows=[];for(let l=1;l<=15;l++){const m=marks.filter(o=>o.lv===l);if(m.length||l===1||l%5===0)rows.push('<div><b>Level '+l+'</b><span>'+(l===1?'Trivia Quiz, Stat Math, Rookie, Pro':m.length?'Unlocks '+m.map(o=>o.n).join(', '):'Bragging rights')+' · '+tot+' XP'+(L.l>=l?' ✓':'')+'</span></div>');tot+=need(l)}
+  $('road').innerHTML=rows.join('');
+}
+function lockedMsg(o,buyId){dlg(o.n+' is locked','Reach level '+o.lv+' to unlock it for free, or unlock it now in the shop.',[{t:'Keep playing'},{t:'Go to shop',c:'big',f:()=>buy(buyId)}])}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-g]'),d=e.target.closest('[data-d]'),b=e.target.closest('[data-buy]');
+  if(g){const o=GAMES.find(x=>x.id===g.dataset.g);if(!open(o))return lockedMsg(o,o.id);sel.g=o.id;paint()}
+  if(d){const o=DIFFS.find(x=>x.id===d.dataset.d);if(!open(o))return lockedMsg(o,o.id);sel.d=o.id;paint()}
+  if(b)buy(b.dataset.buy);
+});
+function buy(id){
+  const it=ITEMS.find(i=>i.id===id);
+  if(PAY[id])dlg('Buy '+it.n+' for '+it.p,'You\'ll pay securely on a Stripe checkout page in a new tab. Your unlock is applied when you come back after paying.',[{t:'Cancel'},{t:'Pay '+it.p,c:'big',href:PAY[id]}]);
+  else dlg(it.n+' · '+it.p,'Purchases are coming soon. Until then, keep levelling up to unlock it for free.',[{t:'OK',c:'big'}]);
+}
+function checkPaid(){const m=/^#paid-(\w+)$/.exec(location.hash);if(m&&ITEMS.some(i=>i.id===m[1])&&PAY[m[1]]){if(!P.own.includes(m[1]))P.own.push(m[1]);save();paint();toast('Thanks! '+ITEMS.find(i=>i.id===m[1]).n+' unlocked');history.replaceState(null,'','#play')}}
+addEventListener('hashchange',checkPaid);
+
+/* ---------- codes: only SHA-256 hashes are stored, never the codes themselves ---------- */
+function sha256(s){
+  const K=[],H=[];let n=2;const pr=x=>{for(let d=2;d*d<=x;d++)if(x%d===0)return 0;return 1};
+  for(let i=0;i<64;n++)if(pr(n)){if(i<8)H[i]=(n**.5*2**32)|0;K[i++]=(n**(1/3)*2**32)|0}
+  const b=[...new TextEncoder().encode(s)],l=b.length*8;b.push(128);while(b.length%64!==56)b.push(0);
+  for(let i=7;i>=0;i--)b.push(i>3?0:(l>>>(i*8))&255);
+  const r=(x,k)=>(x>>>k)|(x<<(32-k));
+  for(let o=0;o<b.length;o+=64){const w=[];for(let i=0;i<16;i++)w[i]=(b[o+4*i]<<24)|(b[o+4*i+1]<<16)|(b[o+4*i+2]<<8)|b[o+4*i+3];
+    for(let i=16;i<64;i++){const s0=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3),s1=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0}
+    let[a,B,c,d,e,f,g,hh]=H;
+    for(let i=0;i<64;i++){const t1=(hh+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+w[i])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&B)^(a&c)^(B&c)))|0;hh=g;g=f;f=e;e=(d+t1)|0;d=c;c=B;B=a;a=(t1+t2)|0}
+    [a,B,c,d,e,f,g,hh].forEach((x,i)=>H[i]=(H[i]+x)|0)}
+  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+}
+const CODES={'f2cc830f814cc436066f544e0440bd993a0f6074490f642b2357bb3c94cceffa':'all'};
+$('redeem').onclick=()=>{$('ci').value='';$('cm').textContent='';$('cd').showModal();$('ci').focus()};
+$('cx').onclick=()=>$('cd').close();
+$('cf').onsubmit=async e=>{e.preventDefault();const v=$('ci').value.trim().toUpperCase();if(!v)return;
+  const h=sha256(v);
+  const id=CODES[h];if(!id){$('cm').textContent='That code isn\'t valid.';return}
+  if(!P.own.includes(id))P.own.push(id);save();paint();$('cd').close();toast('Code accepted · '+ITEMS.find(i=>i.id===id).n+' unlocked')};
+
+/* ---------- question generators ---------- */
+const di=()=>DIFFS.findIndex(x=>x.id===sel.d);
+let seen=new Set();
+function triviaQ(d){
+  let pool=T.filter(t=>t[0]<=d&&t[0]>=Math.max(0,d-1)&&!seen.has(t[1]));
+  if(pool.length<3){T.filter(t=>t[0]<=d).forEach(t=>seen.delete(t[1]));return Math.random()<.5?mathQ(d):triviaQ(d)}
+  if(Math.random()<.2)return mathQ(d);
+  const t=pool[R(0,pool.length-1)];seen.add(t[1]);
+  return{q:t[1],a:t[2],o:shuf(t.slice(2))};
+}
+function opts(ans,spread,fmt=x=>String(x)){const s=new Set([ans]);let k=0;while(s.size<4&&k++<50){const v=ans+R(-spread,spread);if(v>=0&&v!==ans)s.add(v)}let f=1;while(s.size<4)s.add(ans+f++);return{a:fmt(ans),o:shuf([...s].map(fmt))}}
+const names=['Jayden','Mia','Marcus','Ava','Leo','Zara','Dante','Kai','Nia','Theo','Rosa','Malik','Ivy','Omar'];
+function mathQ(d){
+  const nm=names[R(0,names.length-1)],types=['pts','pts'];
+  if(d>=1)types.push('avg','margin');if(d>=2)types.push('pct','comeback');if(d>=3)types.push('efg','needavg');
+  const t=types[R(0,types.length-1)];
+  if(t==='pts'){const m=[4,8,12,16][d],tw=R(1,m),th=R(0,Math.ceil(m/2)),ft=R(0,m);const pl=(n,w)=>n+' '+w+(n===1?'':'s');return{q:nm+' makes '+pl(tw,'two-pointer')+', '+pl(th,'three')+' and '+pl(ft,'free throw')+'. How many points?',...opts(tw*2+th*3+ft,6)}}
+  if(t==='avg'){const g=R(3,[5,8,10,12][d]),a=R(8,34);return{q:nm+' scores '+(g*a)+' points over '+g+' games. How many points per game?',...opts(a,5)}}
+  if(t==='margin'){const a=R(80,130),b=R(70,a+20);if(a===b)return mathQ(d);const w=a>b?'Home':'Away';return{q:'Final score: Home '+a+', Away '+b+'. By how many points did '+w+' win?',...opts(Math.abs(a-b),5)}}
+  if(t==='pct'){const A=[10,20,25,40,50][R(0,4)],M=R(Math.round(A*.25),Math.round(A*.75));return{q:nm+' makes '+M+' of '+A+' shots. What is the field-goal percentage?',...opts(Math.round(100*M/A),9,x=>x+'%')}}
+  if(t==='comeback'){const x=R(4,17);return{q:'Down by '+x+' points. If every possession scores at most 3, how many scoring possessions are needed just to tie?',...opts(Math.ceil(x/3),2)}}
+  if(t==='efg'){const A=[10,20,25,50][R(0,3)],M=R(Math.round(A*.3),Math.round(A*.6)),th=R(1,Math.min(M,Math.round(A*.3)));return{q:nm+' goes '+M+' of '+A+' with '+th+(th===1?' three':' threes')+'. eFG% = (FGM + 0.5 × 3PM) ÷ FGA. What is it (rounded)?',...opts(Math.round(100*(M+.5*th)/A),8,x=>x+'%')}}
+  const g=R(4,8),cur=R(15,28),tgt=cur+R(1,4),rem=R(2,6),need=tgt*(g+rem)-cur*g;
+  return{q:nm+' averages '+cur+' over '+g+' games and wants a '+tgt+' average after '+rem+' more. Total points needed in those '+rem+' games?',...opts(need,12)}
+}
+function blitzQ(d){
+  if(Math.random()<.5){const q=mathQ(d),tr=Math.random()<.5,shown=tr?q.a:q.o.find(x=>x!==q.a);return{q:q.q.replace(/\?$/,'')+' → '+shown,t:tr}}
+  const pool=T.filter(t=>t[0]<=d),t=pool[R(0,pool.length-1)],tr=Math.random()<.5;
+  return{q:t[1].replace(/…$/,'').replace(/\?$/,'')+' → '+(tr?t[2]:t[R(3,5)]),t:tr};
+}
+
+/* ---------- stage ---------- */
+let run=null;const S=$('stageIn');
+function head(extra){const g=GAMES.find(x=>x.id===sel.g),d=DIFFS.find(x=>x.id===sel.d);return'<div class="sh"><h2>'+g.n+'</h2><span class="chip o">'+d.n+'</span>'+extra+'<button class="x" id="quit">Quit</button></div>'}
+function stop(){if(run){cancelAnimationFrame(run.raf);clearInterval(run.iv);if(run.key)removeEventListener('keydown',run.key);run.dead=1}run=null}
+function start(){
+  stop();const st=$('stage');st.classList.add('on');
+  ({trivia:quiz,math:quiz,shooter:shooter,blitz:blitz})[sel.g]();
+  st.scrollIntoView({behavior:'smooth'});
+}
+function finish(score,line){
+  const g=sel.g,d=DIFFS[di()],xp=run.xp||0;stop();
+  const isBest=P.best[g]==null||score>P.best[g];if(isBest)P.best[g]=score;addXP(xp);
+  S.innerHTML=head('')+'<div class="res"><div class="score">'+score+'</div><p>'+esc(line)+'<br>+'+Math.round(xp)+' XP'+(isBest?' · New personal best!':'')+'</p><div class="row"><button class="big" id="again">Play again</button><button class="ghost" id="menu">Change game</button></div></div>';
+  $('again').onclick=start;$('menu').onclick=()=>{$('stage').classList.remove('on');$('play').scrollIntoView({behavior:'smooth'})};$('quit').onclick=$('menu').onclick;
+}
+document.addEventListener('click',e=>{if(e.target.id==='quit'){stop();$('stage').classList.remove('on');$('play').scrollIntoView({behavior:'smooth'})}});
+
+/* quiz & stat math */
+function quiz(){
+  const d=di(),math=sel.g==='math',secs=math?[25,20,15,10][d]:[20,16,12,9][d],m=DIFFS[d].m;
+  run={i:0,score:0,xp:0,n:10};
+  const next=()=>{
+    if(run.i>=run.n)return finish(run.score+'/'+run.n,run.score>=8?'Hall of fame stuff.':run.score>=5?'Solid game.':'Shake it off and run it back.');
+    const Q=math?mathQ(d):triviaQ(d);let left=secs*10,done=0;
+    S.innerHTML=head('<span class="chip">Q '+(run.i+1)+'/'+run.n+'</span><span class="chip">Score '+run.score+'</span>')+'<div class="qbox"><div class="timer"><i id="tm"></i></div><div class="q">'+esc(Q.q)+'</div><div class="opts">'+Q.o.map(o=>'<button class="opt">'+esc(o)+'</button>').join('')+'</div><div class="fb" id="fb"></div></div>';
+    const bs=[...S.querySelectorAll('.opt')];
+    const end=pick=>{if(done)return;done=1;clearInterval(run.iv);bs.forEach(b=>{b.disabled=true;if(b.textContent===Q.a)b.classList.add('good')});
+      const ok=pick&&pick.textContent===Q.a;if(pick&&!ok)pick.classList.add('badx');
+      if(ok){run.score++;const g=(10+Math.round(left/10))*m;run.xp+=g;$('fb').textContent='Correct! +'+Math.round(g)+' XP'}else $('fb').textContent=pick?'Not quite. Answer: '+Q.a:'Time! Answer: '+Q.a;
+      run.i++;setTimeout(()=>run&&!run.dead&&next(),ok?900:1700)};
+    bs.forEach(b=>b.onclick=()=>end(b));
+    run.iv=setInterval(()=>{left--;const t=$('tm');if(t)t.style.width=(100*left/(secs*10))+'%';if(left<=0)end(null)},100);
+  };
+  next();
+}
+
+/* blitz */
+function blitz(){
+  const d=di(),m=DIFFS[d].m;run={score:0,streak:0,xp:0,left:450,n:0};let Q;
+  const draw=()=>{Q=blitzQ(d);$('bq').textContent=Q.q};
+  S.innerHTML=head('<span class="chip" id="bt">45s</span><span class="chip" id="bs">0 pts</span><span class="chip" id="bk">Streak 0</span>')+'<div class="qbox"><div class="timer"><i id="tm"></i></div><p style="color:#bba894;margin:4px 0">True or false?</p><div class="q" id="bq"></div><div class="tf"><button class="t" data-a="1">True</button><button class="f" data-a="0">False</button></div><div class="fb" id="fb">Keys: T / F or ← →</div></div>';
+  const ans=v=>{if(!run||run.dead)return;run.n++;if(v===Q.t){run.streak++;const p=1+Math.floor(run.streak/3);run.score+=p;run.xp+=6*p*m;$('fb').textContent='✓ +'+p}else{run.streak=0;$('fb').textContent='✗ It was '+(Q.t?'true':'false')}
+    $('bs').textContent=run.score+' pts';$('bk').textContent='Streak '+run.streak+(run.streak>=3?' 🔥':'');draw()};
+  S.querySelectorAll('.tf button').forEach(b=>b.onclick=()=>ans(b.dataset.a==='1'));
+  run.key=e=>{if(!run||run.dead||sel.g!=='blitz')return;const k=e.key.toLowerCase();if(k==='t'||k==='arrowleft')ans(true);if(k==='f'||k==='arrowright')ans(false)};
+  addEventListener('keydown',run.key);const kf=run.key;
+  draw();
+  run.iv=setInterval(()=>{run.left--;$('tm').style.width=(run.left/4.5)+'%';$('bt').textContent=Math.ceil(run.left/10)+'s';if(run.left<=0){removeEventListener('keydown',kf);finish(run.score,run.n+' answered. Points grow with your streak.')}},100);
+}
+
+/* shooter */
+function shooter(){
+  const d=di(),m=DIFFS[d].m,W=[.24,.17,.12,.075][d],SP=[.75,1.05,1.4,1.85][d];
+  S.innerHTML=head('<span class="chip" id="ss">Shot 1/10</span><span class="chip" id="sm">0 made</span>')+'<canvas id="cv" width="820" height="440" aria-label="Shooting game: press Space or tap to shoot when the needle is in the green zone"></canvas><div class="fb" id="fb">Tap the court or press Space when the needle is in the green.</div>';
+  const cv=$('cv'),c=cv.getContext('2d');
+  run={shot:0,made:0,xp:0,needle:0,dir:1,zone:.5,state:'aim',ball:null,t0:performance.now(),msg:'',perfect:0};
+  const newZone=()=>{run.zone=R(Math.round(W*100/2+5),Math.round(100-W*100/2-5))/100};newZone();
+  const hoop={x:650,y:150},from={x:150,y:330};
+  function ballAt(x,y,r){c.save();c.translate(x,y);c.fillStyle='#ff6b1a';c.beginPath();c.arc(0,0,r,0,7);c.fill();c.strokeStyle='#3a1602';c.lineWidth=2;c.beginPath();c.moveTo(-r,0);c.lineTo(r,0);c.moveTo(0,-r);c.lineTo(0,r);c.stroke();c.beginPath();c.arc(-r*1.1,0,r*.8,-.9,.9);c.stroke();c.beginPath();c.arc(r*1.1,0,r*.8,Math.PI-.9,Math.PI+.9);c.stroke();c.restore()}
+  function scene(){
+    c.fillStyle='#1d1410';c.fillRect(0,0,820,440);
+    const g=c.createLinearGradient(0,340,0,440);g.addColorStop(0,'#e2a25c');g.addColorStop(1,'#a8642b');c.fillStyle=g;c.fillRect(0,340,820,100);
+    c.strokeStyle='#8a4f2088';for(let x=0;x<820;x+=60){c.beginPath();c.moveTo(x,340);c.lineTo(x-20,440);c.stroke()}
+    c.fillStyle='#3a2e25';c.fillRect(735,90,12,250);
+    c.fillStyle='#fffaf2';c.fillRect(690,60,16,140);
+    c.strokeStyle='#ff6b1a';c.lineWidth=6;c.beginPath();c.ellipse(hoop.x,hoop.y,42,9,0,0,7);c.stroke();
+    c.strokeStyle='#ffffffcc';c.lineWidth=2;for(let i=-3;i<=3;i++){c.beginPath();c.moveTo(hoop.x+i*13,hoop.y+4);c.lineTo(hoop.x+i*8,hoop.y+60);c.stroke()}
+    // meter
+    const mx=60,my=395,mw=700;c.fillStyle='#2c211a';c.fillRect(mx,my,mw,22);
+    c.fillStyle='#1f9d55';c.fillRect(mx+(run.zone-W/2)*mw,my,W*mw,22);
+    c.fillStyle='#7be3a4';c.fillRect(mx+(run.zone-W/6)*mw,my,W/3*mw,22);
+    c.fillStyle='#fff';c.fillRect(mx+run.needle*mw-3,my-8,6,38);
+    c.fillStyle='#f6ecdf';c.font='bold 22px Barlow, sans-serif';c.fillText(run.msg,60,50);
+  }
+  function loop(now){
+    if(!run||run.dead)return;const dt=Math.min(.05,(now-run.t0)/1000);run.t0=now;
+    if(run.state==='aim'){run.needle+=run.dir*SP*dt;if(run.needle>1){run.needle=1;run.dir=-1}if(run.needle<0){run.needle=0;run.dir=1}}
+    scene();
+    if(run.state==='aim')ballAt(from.x,from.y,26);
+    if(run.state==='fly'){const b=run.ball;b.t+=dt/1.0;const t=Math.min(b.t,1),x=from.x+(b.tx-from.x)*t,y=from.y+(b.ty-from.y)*t-260*Math.sin(Math.PI*t)*(1-t*.15);ballAt(x,y,26-8*t);
+      if(b.t>=1){run.state='after';run.wait=0;b.fx=x;b.fy=y}}
+    if(run.state==='after'){const b=run.ball;run.wait+=dt;const y=b.fy+(b.make?run.wait*260:run.wait*180),x=b.fx+(b.make?0:b.dx*run.wait*200);ballAt(x,y,18);
+      if(run.wait>.9){run.shot++;$('ss').textContent='Shot '+Math.min(run.shot+1,10)+'/10';if(run.shot>=10)return finish(run.made+'/10',run.perfect+' swishes. '+(run.made>=8?'Lights out!':run.made>=5?'Nice touch.':'Keep shooting.'));newZone();run.state='aim'}}
+    run.raf=requestAnimationFrame(loop);
+  }
+  function shoot(){if(!run||run.state!=='aim')return;const off=run.needle-run.zone,a=Math.abs(off),make=a<=W/2,perf=a<=W/6;
+    run.ball={t:0,make,tx:hoop.x+(make?0:Math.sign(off)*55),ty:hoop.y+(make?0:-6),dx:Math.sign(off)||1};
+    if(make){run.made++;const g=(perf?25:15)*m;run.xp+=g;if(perf)run.perfect++;run.msg=(perf?'SWISH! ':'Bucket! ')+'+'+Math.round(g)+' XP';}else run.msg=off<0?'Short!':'Long!';
+    $('sm').textContent=run.made+' made';run.state='fly'}
+  cv.onpointerdown=shoot;
+  run.key=e=>{if(e.code==='Space'&&run&&sel.g==='shooter'&&$('cv')){e.preventDefault();shoot()}};addEventListener('keydown',run.key);
+  run.raf=requestAnimationFrame(loop);
+}
+
+$('start').onclick=start;$('heroGo').onclick=()=>$('play').scrollIntoView({behavior:'smooth'});
+const boot=d=>{if(d&&typeof d.xp==='number')P=Object.assign({xp:0,own:[],best:{}},d);paint();checkPaid()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
