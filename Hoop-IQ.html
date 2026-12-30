@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17110d">
 <title>Hoop IQ</title>
 <meta name="claude:search" content="Hoop IQ is an ad-free basketball games site with endless trivia quizzes, stat-math challenges, guess-the-jersey-number with real player photos, team colors, who-am-I clues, a timeline, a silhouette jump-shot guessing game, rarity-based deep cuts, connections puzzles, a timing-based shooting game and a rapid-fire true-or-false blitz. Players pick a game and a difficulty from Rookie to Legend, earn XP, level up to unlock harder modes, or buy unlocks in a shop. It looks like a night-time gym poster with a glowing hoop, hardwood floor and orange ball.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,16 +47,12 @@ section{padding:48px 0;scroll-margin-top:60px}
 .game .t{padding:14px 16px 16px}
 .game h3{font-size:26px}
 .game p{margin:4px 0 0;color:var(--soft);font-size:15px}
-.game.sel,.diff.sel{border-color:var(--or);box-shadow:0 0 0 3px color-mix(in srgb,var(--or) 35%,transparent)}
 .lock{position:absolute;top:10px;right:10px;background:#000c;color:#fff;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
 .game.locked svg,.diff.locked .dn{opacity:.45}
-.diffs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;margin-top:28px}
 .diff{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;text-align:left;padding:12px 16px;position:relative}
 .diff .dn{font-family:Anton,sans-serif;font-size:24px;display:block}
 .diff small{color:var(--soft);font-size:14px}
 .diff .lock{top:8px;right:8px;font-size:13px}
-.go{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}
-.go span{color:var(--soft)}
 .daily{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;background:var(--gym);color:#f6ecdf;border:2px solid var(--or);border-radius:20px;padding:20px 24px;margin-bottom:44px}
 .cal{width:84px;border-radius:14px;overflow:hidden;text-align:center;background:#fff;color:#1a1410;box-shadow:0 5px 0 var(--or2)}
 .cal b{display:block;background:var(--or);color:#fff;font-size:14px;padding:3px 0}
@@ -69,18 +66,10 @@ section{padding:48px 0;scroll-margin-top:60px}
 .daily .done b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:40px;color:var(--or);line-height:1}
 .daily .done small{color:#bba894}
 @media(max-width:640px){.daily{grid-template-columns:auto minmax(0,1fr)}.daily .act{grid-column:1/-1}.daily .act .big{width:100%}}
-#stage{background:var(--gym);color:#f6ecdf;display:none}
-#stage.on{display:block}
-.sh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.sh h2{font-size:34px;color:#fff}
 .chip{background:#2c211a;border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px}
 .chip.o{background:var(--or);color:#fff}
-.sh .x{margin-left:auto;background:#2c211a;color:#f6ecdf}
-.qbox{max-width:760px}
 .jrow{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-#jf{flex:0 0 auto;background:radial-gradient(circle at 50% 40%,#3a2b20,#1d1410 70%);border:2px solid #3d2f25;border-radius:16px;padding:10px 18px}
-.jfig{display:block;width:220px;height:auto}
-.pfig{display:block;width:220px;margin:0}.pfig img{display:block;max-width:100%;max-height:340px;width:auto;height:auto;margin:0 auto;border-radius:12px;animation:numpop .45s ease-out}.pfig figcaption,.pcred{font-size:13px;line-height:1.35;color:#cbb9a6;margin-top:6px}.pfig a,.pcred a{color:inherit}.wphoto{display:flex;gap:14px;align-items:center;margin-top:12px}.wphoto .pfig{width:130px;flex:none}#credits{margin-top:10px}#credits ul{columns:2 260px;padding-left:18px;font-size:13px}@media (max-width:520px){.pfig{width:min(50vw,190px)}}
+.pfig{display:block;max-width:280px;margin:0;text-align:center}.pfig img{display:block;max-width:100%;max-height:min(340px,38dvh);width:auto;height:auto;margin:0 auto;border-radius:12px;animation:numpop .45s ease-out}.pfig figcaption,.pcred{font-size:13px;line-height:1.35;color:#cbb9a6;margin-top:6px}.pfig a,.pcred a{color:inherit}.wphoto{display:flex;gap:14px;align-items:center;margin-top:12px}.wphoto .pfig{width:130px;flex:none}#credits{margin-top:10px}#credits ul{columns:2 260px;padding-left:18px;font-size:13px}
 .jside{flex:1 1 260px;min-width:0}
 /* arena look behind the player: spotlight from above, hardwood floor below */
 #jf{background:radial-gradient(ellipse 70% 55% at 50% 30%,#4a3727,transparent 70%),linear-gradient(#1d1410 0 80%,#7a4c24 80%,#a8682f 88%,#8a5426 100%)!important}
@@ -95,7 +84,6 @@ section{padding:48px 0;scroll-margin-top:60px}
 .jteam{color:#ff9a4d;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-top:4px}
 .jask{color:#bba894;margin:14px 0 10px}
 .jopts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.jopts .opt{text-align:center;font-family:Anton,Impact,sans-serif;font-size:30px;padding:14px 6px}
 .dcrow{display:flex;gap:22px;align-items:stretch;flex-wrap:wrap}
 .well{position:relative;flex:0 0 120px;height:320px;border-radius:14px;overflow:hidden;border:2px solid #3d2f25;background:linear-gradient(#e2a25c 0 8%,#6b3d1c 8%,#3a2214 40%,#1f120b 70%,#0b0604)}
 .well .lv{position:absolute;right:6px;font-size:11px;font-weight:700;color:#f6ecdf;opacity:.75;text-transform:uppercase;letter-spacing:.5px;transform:translateY(-50%)}
@@ -133,23 +121,16 @@ section{padding:48px 0;scroll-margin-top:60px}
 .tlc span{flex:1}
 .tly{font-style:normal;font-family:Anton,Impact,sans-serif;font-size:20px;color:#ff9a4d}
 .tlc.good{border-color:#1f9d55}.tlc.badx{border-color:#d7263d}
-@media (max-width:520px){.jrow{justify-content:center}.jfig{width:min(50vw,190px)}.jside{text-align:center}}
 .q{font-size:clamp(21px,3vw,27px);font-weight:700;margin:6px 0 18px;line-height:1.3}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
 .opt{background:#2c211a;color:#f6ecdf;text-align:left;font-size:18px;font-weight:600;border:2px solid #3d2f25;padding:14px 16px}
-.opt:hover:not(:disabled){border-color:var(--or)}
+
 .opt.good{background:var(--ok);border-color:var(--ok);color:#fff}
 .opt.badx{background:var(--bad);border-color:var(--bad);color:#fff}
 .opt:disabled{cursor:default}
-.timer{height:8px;background:#2c211a;border-radius:9px;overflow:hidden;margin:6px 0 4px}
-.timer i{display:block;height:100%;background:var(--or);width:100%}
-.fb{min-height:28px;margin-top:14px;font-weight:700}
 .tf{display:flex;gap:12px;margin-top:8px}
 .tf button{flex:1;font-size:22px;font-weight:700;padding:18px;color:#fff}
 .tf .t{background:var(--ok)}.tf .f{background:var(--bad)}
-canvas{width:100%;max-width:820px;display:block;border-radius:16px;background:#231914;touch-action:manipulation}
-.court{position:relative;max-width:820px;aspect-ratio:820/500;border-radius:16px;overflow:hidden;background:#120c0a;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}.court canvas{width:100%;height:100%;max-width:none;border-radius:0}.meter{position:absolute;left:5%;right:5%;bottom:18px;height:22px;border-radius:11px;background:#120c0acc;box-shadow:0 0 0 2px #ffffff2e}.meter .z{position:absolute;top:0;bottom:0;background:#1f9d55;border-radius:6px}.meter .z b{position:absolute;left:33.3%;width:33.4%;top:0;bottom:0;background:#7be3a4;border-radius:4px}.meter .nd{position:absolute;top:-8px;bottom:-8px;width:6px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 1px 5px #000a}.cmsg{position:absolute;left:0;right:0;top:14px;text-align:center;font:400 34px/1.1 Anton,Impact,sans-serif;color:#fff;text-shadow:0 2px 10px #000c;opacity:0;transform:translateY(-8px);transition:.2s}.cmsg.on{opacity:1;transform:none}.cmsg.ok{color:#8df0b4}.cmsg.no{color:#ffb38a}@media(max-width:520px){.court{aspect-ratio:1/1.15}.cmsg{font-size:28px}}
-.res{text-align:center;padding:24px 0}
 .res .score{font-family:Anton,sans-serif;font-size:clamp(64px,12vw,110px);color:var(--or);line-height:1}
 .res p{color:#e9d9c5}
 .res .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
@@ -169,20 +150,167 @@ canvas{width:100%;max-width:820px;display:block;border-radius:16px;background:#2
 .levels div{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .levels b{font-family:Anton,sans-serif;font-weight:400;font-size:20px;min-width:4.5em;color:var(--or)}
 footer{background:var(--gym);color:#bba894;padding:28px 0;font-size:15px}
-dialog{border:0;border-radius:18px;padding:24px;max-width:440px;background:var(--card);color:var(--ink)}
-dialog::backdrop{background:#000a}
 dialog h3{font-size:28px;margin-bottom:8px}
 dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--or);color:#fff;font-weight:700;padding:12px 20px;border-radius:12px;z-index:50;display:none}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.bar{width:70px}nav{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ================= app feel ================= */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+button,a,.court{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{user-select:none;-webkit-user-select:none;transition:transform .1s,border-color .15s,background-color .15s,filter .15s}
+button:not(:disabled):active{transform:scale(.975)}
+.lvl #xpt{font-size:14px;color:#bba894;white-space:nowrap}
+nav svg{display:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+nav a.on{color:#ff9a4d}
+.game .best{display:inline-block;margin-top:8px;font-weight:700;font-size:14px;color:light-dark(#b8430a,#ff9a4d)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);text-align:center;background:var(--or);color:#fff;font-weight:700;padding:12px 20px;border-radius:12px;z-index:60;display:none;box-shadow:0 8px 24px #0006}
+@media(hover:hover){
+  .game{transition:transform .15s,border-color .15s,box-shadow .15s}.game:hover{border-color:var(--or);transform:translateY(-3px);box-shadow:0 10px 24px #0003}
+  .diff:hover,.opt:hover:not(:disabled),.ct:hover:not(.on),.tlc:hover{border-color:var(--or)}
+}
+.keys{display:none}@media(hover:hover) and (pointer:fine){.keys{display:inline}}
+
+/* dialogs: a centered card on a computer, a sheet from the bottom on a phone */
+dialog{border:0;border-radius:20px;padding:26px;width:calc(100% - 32px);max-width:460px;background:var(--card);color:var(--ink);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
+dialog[open]{animation:pop .2s ease}dialog::backdrop{background:#000b}
+dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;padding:0;border-radius:50%;background:#000a;color:#fff;z-index:1}
+#gs{padding:0 24px 24px;max-width:520px}
+#gsA{margin:0 -24px 18px}#gsA svg{display:block;width:100%;height:150px;background:#231914}
+#gsT{font-size:34px;margin:0}#pick{margin:6px 0 16px;color:var(--soft)}
+.diffs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.diff.sel{border-color:var(--or);background:color-mix(in srgb,var(--or) 14%,var(--card))}
+#start{width:100%}
+
+/* the full-screen game */
+body.playing{overflow:hidden}body.playing .toast{bottom:auto;top:calc(66px + env(safe-area-inset-top))}
+.diff small b{color:var(--ink);white-space:nowrap}
+#stage{display:none;position:fixed;inset:0;z-index:40;overflow-y:auto;overscroll-behavior:contain;color:#f6ecdf;outline:none;background:radial-gradient(ellipse 90% 55% at 50% 0,#3a2212,transparent 70%),var(--gym)}
+#stage.on{display:block}
+#stageIn{min-height:100%;max-width:1160px;margin:0 auto;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.sh{display:flex;align-items:center;gap:14px}
+.sh h2{font-size:30px;color:#fff;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh .x{flex:none;width:46px;height:46px;padding:0;border-radius:50%;background:#2c211a;color:#f6ecdf;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.prog{display:flex;gap:5px;margin-top:12px}.prog i{flex:1;height:5px;border-radius:5px;background:#3a2e25}.prog i.on{background:var(--or)}.prog i.now{background:#ffb27d}
+.qbox{width:100%;max-width:820px;margin:auto;padding:20px 0}
+.jbox,.jumpbox,.conbox{max-width:940px}
+.timer{height:8px;background:#2c211a;border-radius:9px;overflow:hidden;margin:0 0 18px}
+.timer i{display:block;height:100%;background:var(--or);width:100%;border-radius:9px;transition:width .1s linear,background-color .3s}.timer i.low{background:#ff4242}
+.quiz .q,.blitz .q{font-size:clamp(23px,3.2vw,34px);text-align:center;text-wrap:balance;min-height:3.9em;display:grid;place-items:center;margin:0 0 20px}
+.blitz p{text-align:center}
+.opt{position:relative;min-height:60px}
+.fb{min-height:30px;margin-top:16px;font-weight:700;font-size:18px}.quiz .fb,.blitz .fb{text-align:center}
+.jopts .opt{text-align:center;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:32px;padding:14px 6px;min-height:76px}
+.opt.good{animation:hit .35s ease}.opt.badx{animation:shake .35s ease}
+@keyframes hit{40%{transform:scale(1.04)}}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.big.next{display:block;margin-top:14px;min-width:200px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+/* number keys shown on the answers when there is a real keyboard and mouse */
+@media(hover:hover) and (pointer:fine) and (min-width:761px){
+  .opts,.jopts,.tl{counter-reset:k}.opt,.tlc{counter-increment:k}
+  .opts .opt{padding-left:54px}
+  .opt::before{content:counter(k);position:absolute;left:14px;top:50%;translate:0 -50%;width:26px;height:26px;border-radius:7px;background:#0005;color:#d9c7b3;font:700 14px/26px Barlow,sans-serif;text-align:center}
+  .jopts .opt::before{left:8px;top:8px;translate:none;width:22px;height:22px;line-height:22px;font-size:12px}
+}
+#jf{flex:0 0 auto;display:grid;place-items:center;border:2px solid #3d2f25;border-radius:18px;padding:12px 20px;width:320px;min-height:min(430px,52dvh)}
+.jfig{display:block;height:min(400px,48dvh);width:auto;max-width:100%}
+.jname{font-size:40px}
+canvas{display:block;width:100%;border-radius:16px;background:#231914;touch-action:manipulation}
+#jcv{height:auto;max-width:min(100%,calc((100dvh - 490px)*1.64));min-width:min(100%,250px);margin:0 auto}
+.jumpbox .q{text-align:center;margin:14px 0 10px}.jumpbox .clues{margin-bottom:12px}
+.court{position:relative;width:min(100%,calc((100dvh - 210px)*1.7));aspect-ratio:1.7;margin:auto;border-radius:18px;overflow:hidden;background:#120c0a;cursor:pointer;user-select:none;-webkit-user-select:none}
+.court canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:0}
+.court+.fb{text-align:center;margin-top:10px}
+.meter{position:absolute;left:5%;right:5%;bottom:22px;height:26px;border-radius:13px;background:#120c0acc;box-shadow:0 0 0 2px #ffffff2e}
+.meter .z{position:absolute;top:0;bottom:0;background:#1f9d55;border-radius:6px}.meter .z b{position:absolute;left:33.3%;width:33.4%;top:0;bottom:0;background:#7be3a4;border-radius:4px}
+.meter .nd{position:absolute;top:-8px;bottom:-8px;width:6px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 1px 5px #000a}
+.cmsg{position:absolute;left:0;right:0;top:16px;text-align:center;font:400 clamp(30px,5vw,48px)/1.1 Anton,Impact,sans-serif;color:#fff;text-shadow:0 2px 12px #000d;opacity:0;transform:translateY(-8px);transition:.2s}.cmsg.on{opacity:1;transform:none}.cmsg.ok{color:#8df0b4}.cmsg.no{color:#ffb38a}
+.res{text-align:center;margin:auto;padding:24px 0;width:100%;max-width:560px}
+.lvres{display:flex;align-items:center;gap:12px;justify-content:center;margin:20px 0;font-weight:700;font-size:15px}.lvres .bar{flex:0 1 220px}.lvres span{white-space:nowrap}
+.conf{position:absolute;inset:0;overflow:hidden;pointer-events:none}.conf i{position:absolute;top:-20px;width:9px;height:15px;border-radius:2px;animation:fall 2s ease-in forwards}
+@keyframes fall{to{transform:translateY(105dvh) rotate(720deg)}}
+
+@media(min-width:900px){.levels{max-width:none;grid-template-columns:1fr 1fr}.opts{grid-template-columns:1fr 1fr}.jside .opts{grid-template-columns:1fr}.cgrid{gap:10px}.ct{font-size:17px;min-height:78px}.item.best{order:-1}}
+
+/* ---------- phone ---------- */
+@media(max-width:760px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .wrap{padding:0 16px}
+  header .wrap{flex-wrap:nowrap;gap:12px;padding-block:8px}
+  .logo{font-size:22px;white-space:nowrap}.lvl{flex:1;justify-content:flex-end;gap:8px}.bar{flex:0 1 70px;width:70px}.lvl .badge{font-size:16px;white-space:nowrap}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:20;gap:0;margin:0;background:var(--gym);border-top:1px solid #3a2e25;padding-bottom:env(safe-area-inset-bottom)}
+  nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;border-radius:0;font-size:13px;line-height:1.2;color:#bba894}
+  nav svg{display:block}
+  .hero .wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px;padding-block:22px 0;align-items:end}
+  .hero h1{font-size:clamp(34px,10.500vw,52px)}.hero p{font-size:16px;line-height:1.45;margin:12px 0 16px}.pills{display:none}.hero .big{margin-bottom:22px}
+  section{padding:30px 0}h2{font-size:32px}.lead{margin:6px 0 16px;font-size:16px}
+  .daily{padding:16px;gap:14px;margin-bottom:30px}.cal{width:64px}.cal span{font-size:30px}.daily h3{font-size:25px}.daily p{font-size:15px}
+  #games{grid-template-columns:1fr 1fr;gap:12px}
+  .game{border-radius:16px}.game svg{height:auto;aspect-ratio:340/130}.game .t{padding:10px 12px 12px}.game h3{font-size:20px}.game p{display:none}.game .best{margin-top:4px;font-size:13px}.lock{top:8px;right:8px;font-size:12px;padding:2px 9px}
+  .items{grid-template-columns:1fr 1fr;gap:10px}.item{padding:14px}.item.best{grid-column:1/-1;order:-1}.item h3{font-size:20px}.item .pr{font-size:30px}
+  .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+  dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:22px 22px 0 0;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+  dialog[open]{animation:sheet .26s cubic-bezier(.2,.9,.3,1)}
+  #gs{padding:0 18px calc(18px + env(safe-area-inset-bottom));max-width:none}#gsA{margin:0 -18px 14px}#gsA svg{height:120px}#gsT{font-size:30px}
+  .diff{padding:10px 12px}.diff .dn{font-size:21px}.diff small{font-size:13px;line-height:1.3;display:block}
+  dialog .row{justify-content:stretch}dialog .row>*{flex:1;justify-content:center}
+
+  #stageIn{padding:calc(8px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom))}
+  .sh{gap:10px}.sh h2{font-size:23px;text-align:center}.sh .x{width:44px;height:44px}
+  .chips{justify-content:center;margin-top:8px;gap:6px}.chip{font-size:14px;padding:3px 11px}.prog{margin-top:10px}
+  /* the question sits in the middle, the answers at the bottom where thumbs are */
+  .qbox{flex:1;display:flex;flex-direction:column;margin:0 auto;padding:14px 0 0}
+  .qbox>.timer{flex:none}
+  .quiz .q,.blitz .q{flex:1;min-height:0;margin:0 0 14px}
+  .opts{gap:9px}.opt{min-height:58px;font-size:17px;padding:12px 16px}
+  .fb{margin-top:10px;font-size:16px;min-height:44px}
+  .tf button{min-height:88px;font-size:26px}
+  .jrow{flex:1;flex-direction:column;flex-wrap:nowrap;gap:12px;justify-content:space-between}
+  #jf{width:100%;flex:1 1 auto;min-height:150px;padding:8px 14px}
+  .jfig{height:min(330px,36dvh)}.pfig{max-width:none}.pfig img{max-height:min(320px,34dvh)}.pfig figcaption{font-size:11.5px;margin-top:5px}
+  .jside{flex:none;width:100%;text-align:center}.jname{font-size:29px}.jteam{font-size:15px;margin-top:2px}.jask{margin:6px 0 10px;font-size:15px}.jside .fb{min-height:26px}
+  .jside .opts{grid-template-columns:1fr 1fr}.jside .opts .opt{text-align:center;padding:12px 8px}
+  .big.next{width:100%;margin-top:6px;position:sticky;bottom:12px;z-index:2}
+  .jumpbox .q{font-size:20px;margin:10px 0 8px}.jumpbox .opts{margin-top:auto}.jumpbox .clues{font-size:16px;margin-bottom:8px}
+  .court{flex:1 1 auto;width:100%;aspect-ratio:auto;min-height:300px;max-height:150vw;margin:12px auto 0}
+  .court+.fb{margin-top:8px;font-size:15px}.meter{bottom:26px;height:30px}
+  .conbox .row{display:grid;grid-template-columns:repeat(3,1fr)}.conbox .row .ghost{padding-inline:6px}.conbox .row .big{grid-column:1/-1}.cgrid{gap:6px}.ct{border-radius:10px;font-size:clamp(11px,3.15vw,14px);padding-inline:3px;overflow-wrap:normal;word-break:normal;hyphens:none}.ct.long{font-size:clamp(9px,2.6vw,13px);letter-spacing:-.2px}
+  .wphoto{justify-content:center}
+  .res .row>*{flex:1 1 100%}
+}
+/* once answered, show the player's photo instead of the leftovers, so Next stays on screen */
+.wphoto{justify-content:center}.wphoto .pfig{width:auto;max-width:300px}.wphoto .pfig img{max-height:min(230px,28dvh)}
+.qbox:has(.wphoto) .opt:not(.good):not(.badx),.qbox:has(.wphoto) .row,.qbox:has(.wphoto) #jcv,.jumpbox:has(.wphoto) .clues{display:none}
+.qbox:has(.wphoto) .big.next{margin-inline:auto}
+@media(max-width:760px) and (max-height:700px){
+  .qbox{padding-top:8px}.timer{margin-bottom:10px}.opt{min-height:50px;padding-block:9px}.jopts .opt{min-height:60px;font-size:27px;padding-block:8px}.fb{min-height:26px;margin-top:6px}
+  .jfig{height:32dvh}.pfig img{max-height:24dvh}#jf{min-height:0;padding:6px 12px}.jname{font-size:25px}.jrow{gap:8px}.ct{min-height:52px;padding-block:8px}.tlc{padding:9px 14px}.big{padding-block:11px}.well{height:100px}.clues{font-size:16px;margin-bottom:10px}
+}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+/* phone held sideways: keep everything on one screen */
+@media(max-height:480px) and (orientation:landscape){
+  .sh h2{font-size:20px}.chips{position:absolute;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);margin:0}.sh h2{visibility:hidden}
+  .prog{margin-top:6px}.court{width:min(100%,calc((100dvh - 100px)*2));aspect-ratio:2;margin-top:6px;max-height:none;min-height:0;flex:none}
+  .quiz .q{font-size:20px;min-height:2.6em;margin-bottom:8px}.opts{grid-template-columns:1fr 1fr}.opt{min-height:48px;padding-block:8px}.timer{margin-bottom:8px}
+  .jrow{flex-direction:row}#jf{flex:0 0 200px;min-height:0;width:200px}.jfig{height:52dvh}
+}
+@media(max-height:480px) and (orientation:landscape){
+  .qbox{padding:8px 0 0}.fb{min-height:24px;margin-top:6px}.tlc{padding:7px 14px}.ct{min-height:44px;font-size:14px;padding-block:4px}.conbox .row{display:flex}.wphoto .pfig img{max-height:40dvh}
+}
+/* small laptop screens and small phones: shorter clue answers so the photo and Next fit */
+@media(max-height:800px){.wphoto .pfig img{max-height:22dvh}.clues li{line-height:1.35}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.conf{display:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a class="logo" href="#play"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ff6b1a"/><path d="M2 20h36M20 2v36M7 7c8 6 8 20 0 26M33 7c-8 6-8 20 0 26" stroke="#17110d" stroke-width="2.2" fill="none"/></svg>Hoop IQ</a>
-  <div class="lvl"><span class="badge" id="lv">LV 1</span><div class="bar"><i id="xpb"></i></div><span id="xpt" style="font-size:14px;color:#bba894"></span></div>
-  <nav><a href="#play">Play</a><a href="#shop">Shop</a><a href="#levels">Levels</a></nav>
+  <div class="lvl"><span class="badge" id="lv">LV 1</span><div class="bar"><i id="xpb"></i></div><span id="xpt"></span></div>
+  <nav aria-label="Main">
+    <a href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.6 3 3.6 9.800 0 12.800M18.400 5.600c-3.600 3-3.600 9.800 0 12.800"/></svg>Play</a>
+    <a href="#shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</a>
+    <a href="#levels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14h4v6M10 20V9h4v11M16 20V4h4v16"/></svg>Levels</a>
+  </nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -216,11 +344,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-
   <h2>Choose your game</h2>
   <p class="lead">Locked games open when you reach the level shown, or you can unlock them right away in the shop.</p>
   <div class="grid" id="games"></div>
-  <div class="diffs" id="diffs"></div>
-  <div class="go"><button class="big" id="start">Start game</button><span id="pick"></span></div>
 </div></section>
-
-<section id="stage"><div class="wrap" id="stageIn"></div></section>
 
 <section id="shop"><div class="wrap">
   <h2>Shop</h2>
@@ -237,6 +361,11 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-
 
 <footer><div class="wrap">Hoop IQ · Free to play, no ads. Your progress is saved in this browser. Hoop IQ is a fan-made game and is not affiliated with any league or team.<details id="credits"><summary>Photo credits</summary><p>Player photos come from Wikimedia Commons and are used under their free licenses (Creative Commons or public domain). Some are cropped.</p><ul id="credlist"></ul></details></div></footer>
 
+<!-- the game itself: covers the whole screen while playing -->
+<main id="stage" tabindex="-1" aria-label="Game"><div id="stageIn"></div></main>
+
+<!-- opens when a game is picked: choose a difficulty and start -->
+<dialog id="gs" aria-labelledby="gsT"><button class="close" data-close aria-label="Close">✕</button><div id="gsA"></div><h3 id="gsT"></h3><p id="pick"></p><div class="diffs" id="diffs"></div><button class="big" id="start">Start game</button></dialog>
 <dialog id="dlg"><h3 id="dT"></h3><p id="dB"></p><div class="row" id="dR"></div></dialog>
 <dialog id="cd"><h3>Redeem a code</h3><form id="cf"><label for="ci">Code</label><input id="ci" autocomplete="off" spellcheck="false" style="display:block;width:100%;font:16px Barlow,sans-serif;padding:12px;margin-top:6px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-transform:uppercase"><p id="cm" style="min-height:1.5em;margin:8px 0 0;font-weight:700"></p><div class="row"><button type="button" class="ghost" id="cx">Cancel</button><button class="big">Redeem</button></div></form></dialog>
 <div class="toast" id="toast"></div>
@@ -509,6 +638,28 @@ const owns=id=>P.own.includes('all')||P.own.includes(id);
 const open=o=>lvInfo().l>=o.lv||owns(o.id);
 let sel={g:'trivia',d:'rookie'};
 
+/* ---------- feedback: short synth sounds and a light vibration ---------- */
+let AC=null;
+function fx(kind){
+  if(P.quiet)return;
+  try{navigator.vibrate?.({good:18,bad:[30,40,30],swish:[12,30,40],tap:6}[kind]||0)}catch(e){}
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+    const note=(hz,at,len,vol=.07,type='triangle',to)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+at;o.type=type;o.frequency.setValueAtTime(hz,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+len);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+len+.02)};
+    if(kind==='good'){note(523,0,.12);note(784,.08,.2)}
+    if(kind==='bad')note(196,0,.28,.07,'sawtooth',110);
+    if(kind==='tap')note(320,0,.05,.03);
+    if(kind==='win')[523,659,784,1047].forEach((h,i)=>note(h,i*.09,.28));
+    if(kind==='swish'){const n=AC.sampleRate*.28|0,bf=AC.createBuffer(1,n,AC.sampleRate),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();fl.type='bandpass';fl.frequency.value=3200;g.gain.value=.16;s.buffer=bf;s.connect(fl).connect(g).connect(AC.destination);s.start()}
+  }catch(e){}
+}
+/* one countdown for every timed question. It waits while the app is in the background. Returns the tenths of a second left. */
+function countdown(secs,onEnd){
+  let left=secs*10;
+  run.iv=setInterval(()=>{if(document.hidden)return;left--;const t=$('tm');if(t){t.style.width=100*left/(secs*10)+'%';t.classList.toggle('low',left<=secs*2.5)}if(left<=0)onEnd()},100);
+  return()=>left;
+}
+
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
 function dlg(title,body,btns){$('dT').textContent=title;$('dB').textContent=body;$('dR').innerHTML='';btns.forEach(b=>{const x=document.createElement(b.href?'a':'button');x.textContent=b.t;x.className=b.c||'ghost';if(b.href){x.href=b.href;x.target='_blank';x.rel='noopener';x.style.cssText='display:inline-flex;align-items:center;padding:10px 18px;border-radius:12px;text-decoration:none;font-weight:700'}x.onclick=()=>{$('dlg').close();b.f?.()};$('dR').append(x)});$('dlg').showModal()}
 
@@ -633,30 +784,35 @@ function art(k){
   k:'<text x="26" y="86" font-family="Anton" font-size="64" fill="#3d2f25">1946</text><text x="30" y="82" font-family="Anton" font-size="64" fill="#ff6b1a" opacity=".9">1946</text><circle cx="270" cy="60" r="34" fill="none" stroke="#f6ecdf" stroke-width="4"/><path d="M294 84 L322 112" stroke="#f6ecdf" stroke-width="7" stroke-linecap="round"/><text x="258" y="74" font-family="Anton" font-size="36" fill="#f6ecdf">?</text>',
   h:'<rect x="0" y="100" width="340" height="20" fill="#7a4c24"/><rect x="292" y="22" width="6" height="56" fill="#fffaf2"/><ellipse cx="276" cy="60" rx="16" ry="4" fill="none" stroke="#ff6b1a" stroke-width="3"/><path d="M118 34 Q190 -18 268 52" stroke="#ff9a4d" stroke-dasharray="4 7" fill="none" stroke-width="2.5"/><g fill="#0d0907" stroke="#ff6b1a55" stroke-width="1.5"><circle cx="98" cy="30" r="9"/><path d="M92 40 L104 40 L108 72 L88 72Z"/><path d="M103 44 L112 24 L117 26 L109 48Z"/><path d="M90 72 L84 100 L90 100 L96 76Z M104 72 L112 94 L106 98 L98 76Z"/></g><circle cx="118" cy="26" r="7" fill="#ff6b1a"/>',
   b:'<rect x="30" y="30" width="120" height="60" rx="12" fill="#1f9d55"/><text x="58" y="72" font-family="Anton" font-size="30" fill="#fff">TRUE</text><rect x="170" y="30" width="130" height="60" rx="12" fill="#d7263d"/><text x="194" y="72" font-family="Anton" font-size="30" fill="#fff">FALSE</text>'}[k];
-  return '<svg viewBox="0 0 340 120" aria-hidden="true" preserveAspectRatio="xMidYMid slice">'+s+'</svg>';
+  return '<svg viewBox="0 0 340 120" aria-hidden="true" preserveAspectRatio="xMidYMid meet">'+s+'</svg>';
 }
 
 /* ---------- paint menus ---------- */
 function lockTxt(o){return open(o)?'':'<span class="lock">🔒 Level '+o.lv+'</span>'}
 function paint(){
   const L=lvInfo();$('lv').textContent='LV '+L.l;$('xpb').style.width=(100*L.x/L.n)+'%';$('xpt').textContent=L.x+'/'+L.n+' XP';
-  $('games').innerHTML=GAMES.map(g=>'<button class="game'+(sel.g===g.id?' sel':'')+(open(g)?'':' locked')+'" data-g="'+g.id+'">'+art(g.art)+lockTxt(g)+'<div class="t"><h3>'+g.n+'</h3><p>'+g.d+(P.best[g.id]!=null?' Best: '+P.best[g.id]:'')+'</p></div></button>').join('');
-  $('diffs').innerHTML=DIFFS.map(d=>'<button class="diff'+(sel.d===d.id?' sel':'')+(open(d)?'':' locked')+'" data-d="'+d.id+'"><span class="dn">'+d.n+'</span><small>'+d.d+' · XP ×'+d.m+'</small>'+lockTxt(d)+'</button>').join('');
+  $('games').innerHTML=GAMES.map(g=>'<button class="game'+(open(g)?'':' locked')+'" data-g="'+g.id+'">'+art(g.art)+lockTxt(g)+'<div class="t"><h3>'+g.n+'</h3><p>'+g.d+'</p>'+(P.best[g.id]!=null?'<span class="best">Best '+P.best[g.id]+'</span>':'')+'</div></button>').join('');
+  $('diffs').innerHTML=DIFFS.map(d=>'<button aria-pressed="'+(sel.d===d.id)+'" class="diff'+(sel.d===d.id?' sel':'')+(open(d)?'':' locked')+'" data-d="'+d.id+'"><span class="dn">'+d.n+'</span><small>'+d.d+' <b>XP&nbsp;×'+d.m+'</b></small>'+lockTxt(d)+'</button>').join('');
   const g=GAMES.find(x=>x.id===sel.g),d=DIFFS.find(x=>x.id===sel.d);
-  $('pick').textContent=g.n+' on '+d.n;
+  $('gsT').textContent=g.n;$('gsA').innerHTML=art(g.art);$('pick').textContent=g.d+(P.best[g.id]!=null?' Your best: '+P.best[g.id]+'.':'');$('start').textContent='Start on '+d.n;
   $('items').innerHTML=ITEMS.map(i=>'<div class="item'+(i.best?' best':'')+'"><h3>'+i.n+'</h3><div class="pr">'+i.p+'</div><p>'+i.d+'</p>'+(owns(i.id)?'<div class="own">✓ Unlocked</div>':'<button data-buy="'+i.id+'">Buy '+i.p+'</button>')+'</div>').join('');
   const marks=[...GAMES,...DIFFS].filter(o=>o.lv>1).sort((a,b)=>a.lv-b.lv);
   let tot=0;const rows=[];for(let l=1;l<=15;l++){const m=marks.filter(o=>o.lv===l);if(m.length||l===1||l%5===0)rows.push('<div><b>Level '+l+'</b><span>'+(l===1?'Trivia Quiz, Stat Math, Rookie, Pro':m.length?'Unlocks '+m.map(o=>o.n).join(', '):'Bragging rights')+' · '+tot+' XP'+(L.l>=l?' ✓':'')+'</span></div>');tot+=need(l)}
   $('road').innerHTML=rows.join('');
   paintDaily();
 }
-function lockedMsg(o,buyId){dlg(o.n+' is locked','Reach level '+o.lv+' to unlock it for free, or unlock it now in the shop.',[{t:'Keep playing'},{t:'Go to shop',c:'big',f:()=>buy(buyId)}])}
+function lockedMsg(o,buyId){dlg(o.n+' is locked','Reach level '+o.lv+' to unlock it for free, or unlock it now in the shop.',[{t:'Keep playing'},{t:'Go to shop',c:'big',f:()=>{$('gs').close();buy(buyId)}}])}
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-g]'),d=e.target.closest('[data-d]'),b=e.target.closest('[data-buy]');
-  if(g){const o=GAMES.find(x=>x.id===g.dataset.g);if(!open(o))return lockedMsg(o,o.id);sel.g=o.id;paint()}
+  if(g){const o=GAMES.find(x=>x.id===g.dataset.g);if(!open(o))return lockedMsg(o,o.id);sel.g=o.id;if(!open(DIFFS[di()]))sel.d='rookie';paint();$('gs').showModal();$('start').focus({preventScroll:true})}
   if(d){const o=DIFFS.find(x=>x.id===d.dataset.d);if(!open(o))return lockedMsg(o,o.id);sel.d=o.id;paint()}
   if(b)buy(b.dataset.buy);
+  if(e.target.closest('[data-close]'))e.target.closest('dialog').close();
 });
+/* tapping outside a dialog closes it */
+document.querySelectorAll('dialog').forEach(x=>x.addEventListener('pointerdown',e=>{if(e.target!==x)return;const r=x.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)x.close()}));
+/* light up the menu item for the part of the page on screen */
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});['play','shop','levels'].forEach(i=>io.observe($(i)))}
 function buy(id){
   const it=ITEMS.find(i=>i.id===id);
   if(PAY[id])dlg('Buy '+it.n+' for '+it.p,'You\'ll pay securely on a Stripe checkout page in a new tab. Your unlock is applied when you come back after paying.',[{t:'Cancel'},{t:'Pay '+it.p,c:'big',href:PAY[id]}]);
@@ -732,7 +888,12 @@ function blitzQ(d){
 
 /* ---------- stage ---------- */
 let run=null;const S=$('stageIn');
-function head(extra){if(daily)return'<div class="sh"><h2>Daily Challenge</h2><span class="chip o">'+esc(niceDate())+'</span>'+extra+'<button class="x" id="quit">Quit</button></div>';const g=GAMES.find(x=>x.id===sel.g),d=DIFFS.find(x=>x.id===sel.d);return'<div class="sh"><h2>'+g.n+'</h2><span class="chip o">'+d.n+'</span>'+extra+'<button class="x" id="quit">Quit</button></div>'}
+/* top of the game screen: close, title, sound, then progress and score */
+function head(extra){
+  const g=GAMES.find(x=>x.id===sel.g),d=DIFFS.find(x=>x.id===sel.d);
+  return'<div class="sh"><button class="x" id="quit" aria-label="Close game">✕</button><h2>'+(daily?'Daily Challenge':g.n)+'</h2><button class="x" id="snd" aria-label="Sound" aria-pressed="'+!P.quiet+'">'+(P.quiet?'🔇':'🔊')+'</button></div>'+
+    '<div class="chips"><span class="chip o">'+(daily?esc(niceDate()):d.n)+'</span>'+extra+'</div>'+(run&&run.n&&run.i!=null?'<div class="prog" aria-hidden="true">'+Array.from({length:run.n},(_,i)=>'<i class="'+(i<run.i?'on':i===run.i?'now':'')+'"></i>').join('')+'</div>':'');
+}
 
 /* ---------- daily challenge: same 10 questions for everyone on the same day ---------- */
 let daily=null;
@@ -763,25 +924,55 @@ setInterval(()=>{if(!run)paintDaily()},30000);
 function startDaily(){
   const d=D();if(d.last===dkey())return;
   d.streak=d.last===dkey(-1)?d.streak+1:1;d.best=Math.max(d.best||0,d.streak);d.last=dkey();d.score='0/10';save();
-  stop();daily={qs:dailyQs()};$('stage').classList.add('on');quiz();$('stage').scrollIntoView({behavior:'smooth'});
+  stop();daily={qs:dailyQs()};enter();quiz();
 }
+/* open and close the full-screen game. The phone's Back button closes the game instead of leaving the page:
+   one spare history entry is added the first time and then reused. */
+let spare=0;
+const behind=on=>document.querySelectorAll('header,.hero,section,footer').forEach(e=>e.inert=on);
+function enter(){
+  const st=$('stage');st.classList.add('on');document.body.classList.add('playing');behind(true);st.scrollTop=0;st.focus({preventScroll:true});
+  if(!spare)try{history.pushState({game:1},'');spare=1}catch(e){}
+}
+function leave(){
+  if(!$('stage').classList.contains('on'))return;
+  stop();daily=null;$('stage').classList.remove('on');document.body.classList.remove('playing');behind(false);S.innerHTML='';paint();
+}
+addEventListener('popstate',()=>{spare=0;document.querySelectorAll('dialog[open]').forEach(d=>d.close());leave()});
+/* a little shower of confetti for a great result */
+const confetti=()=>'<div class="conf" aria-hidden="true">'+Array.from({length:28},(_,i)=>'<i style="left:'+(i*37%100)+'%;background:'+['#ff6b1a','#f4c542','#fffaf2','#1f9d55'][i%4]+';animation-delay:'+(i%7)*.12+'s;animation-duration:'+(1.8+(i%5)*.25)+'s"></i>').join('')+'</div>';
+const lvBar=()=>{const L=lvInfo();return'<div class="lvres"><span>Level '+L.l+'</span><div class="bar"><i style="width:'+100*L.x/L.n+'%"></i></div><span>'+(L.n-L.x)+' XP to go</span></div>'};
+
 let GEN=0;function later(f,ms){const g=GEN;setTimeout(()=>{if(g===GEN&&run&&!run.dead)f()},ms)}
 function stop(){GEN++;if(run){cancelAnimationFrame(run.raf);clearInterval(run.iv);if(run.key)removeEventListener('keydown',run.key);run.dead=1}run=null}
 function start(){
-  stop();const st=$('stage');st.classList.add('on');
+  stop();$('gs').close();enter();
   ({trivia:quiz,math:quiz,deep:deepcut,connect:connect,jumper:jumper,jersey:jersey,colors:colors,whoami:whoami,timeline:timeline,shooter:shooter,blitz:blitz})[sel.g]();
-  st.scrollIntoView({behavior:'smooth'});
 }
 function finish(score,line){
   if(daily){const xp=run.xp||0,st=D().streak,bonus=10*Math.min(st,7);stop();D().score=score;addXP(xp+bonus);
-    S.innerHTML=head('')+'<div class="res"><div class="score">'+esc(score)+'</div><p>'+esc(line)+'<br>+'+Math.round(xp)+' XP (double) + '+bonus+' streak bonus · 🔥 '+st+'-day streak</p><p>Come back tomorrow to keep your streak going.</p><div class="row"><button class="big" id="menu">Back to games</button></div></div>';
-    daily=null;$('menu').onclick=()=>{$('stage').classList.remove('on');$('play').scrollIntoView({behavior:'smooth'})};$('quit').onclick=$('menu').onclick;return}
+    fx('win');S.innerHTML=head('')+confetti()+'<div class="res"><div class="score">'+esc(score)+'</div><p>'+esc(line)+'<br>+'+Math.round(xp)+' XP (double) + '+bonus+' streak bonus · 🔥 '+st+'-day streak</p><p>Come back tomorrow to keep your streak going.</p>'+lvBar()+'<div class="row"><button class="big" id="menu">Back to games</button></div></div>';
+    daily=null;$('menu').onclick=leave;return}
   const g=sel.g,d=DIFFS[di()],xp=run.xp||0;stop();
-  const isBest=P.best[g]==null||score>P.best[g];if(isBest)P.best[g]=score;addXP(xp);
-  S.innerHTML=head('')+'<div class="res"><div class="score">'+score+'</div><p>'+esc(line)+'<br>+'+Math.round(xp)+' XP'+(isBest?' · New personal best!':'')+'</p><div class="row"><button class="big" id="again">Play again</button><button class="ghost" id="menu">Change game</button></div></div>';
-  $('again').onclick=start;$('menu').onclick=()=>{$('stage').classList.remove('on');$('play').scrollIntoView({behavior:'smooth'})};$('quit').onclick=$('menu').onclick;
+  const num=x=>parseFloat(x)||0,isBest=P.best[g]==null||num(score)>num(P.best[g]);if(isBest)P.best[g]=score;addXP(xp);
+  const p=String(score).split('/'),great=isBest&&num(score)>0||p[1]&&p[0]/p[1]>=.8;fx(great?'win':'tap');
+  S.innerHTML=head('')+(great?confetti():'')+'<div class="res"><div class="score">'+score+'</div><p>'+esc(line)+'<br>+'+Math.round(xp)+' XP'+(isBest?' · New personal best!':'')+'</p>'+lvBar()+'<div class="row"><button class="big" id="again">Play again</button><button class="ghost" id="menu">Change game</button></div></div>';
+  $('again').onclick=start;$('menu').onclick=leave;
 }
-document.addEventListener('click',e=>{if(e.target.id==='quit'){stop();$('stage').classList.remove('on');$('play').scrollIntoView({behavior:'smooth'})}});
+document.addEventListener('click',e=>{
+  if(e.target.id==='quit')leave();
+  if(e.target.id==='snd'){P.quiet=P.quiet?0:1;save();e.target.textContent=P.quiet?'🔇':'🔊';e.target.setAttribute('aria-pressed',!P.quiet);fx('good');$('stage').focus({preventScroll:true})}
+});
+/* keyboard: 1-9 answers, Enter goes on, H hint, Esc closes the game */
+addEventListener('keydown',e=>{
+  if(!$('stage').classList.contains('on')||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+  if(e.key==='Escape')return leave();
+  if(e.target.closest?.('input'))return;
+  const go=b=>{if(b&&!b.disabled){e.preventDefault();b.click()}};
+  if(/^[1-9]$/.test(e.key))return go(S.querySelectorAll('.opt,.tlc')[e.key-1]);
+  if(e.key==='Enter'&&e.target.tagName!=='BUTTON')return go($('pnext')||$('jnext')||$('dnext')||$('again')||$('csub'));
+  if(e.key.toLowerCase()==='h')go($('nc')||$('jhint')||$('chint'));
+});
 
 /* quiz & stat math */
 function quiz(){
@@ -789,15 +980,15 @@ function quiz(){
   run={i:0,score:0,xp:0,n:10};
   const next=()=>{
     if(run.i>=run.n)return finish(run.score+'/'+run.n,run.score>=8?'Hall of fame stuff.':run.score>=5?'Solid game.':'Shake it off and run it back.');
-    const Q=daily?daily.qs[run.i]:math?mathQ(d):triviaQ(d);let left=secs*10,done=0;
-    S.innerHTML=head('<span class="chip">Q '+(run.i+1)+'/'+run.n+'</span><span class="chip">Score '+run.score+'</span>')+'<div class="qbox"><div class="timer"><i id="tm"></i></div><div class="q">'+esc(Q.q)+'</div><div class="opts">'+Q.o.map(o=>'<button class="opt">'+esc(o)+'</button>').join('')+'</div><div class="fb" id="fb"></div></div>';
+    const Q=daily?daily.qs[run.i]:math?mathQ(d):triviaQ(d);let done=0,left;
+    S.innerHTML=head('<span class="chip">Q '+(run.i+1)+'/'+run.n+'</span><span class="chip">Score '+run.score+'</span>')+'<div class="qbox quiz"><div class="timer"><i id="tm"></i></div><div class="q">'+esc(Q.q)+'</div><div class="opts">'+Q.o.map(o=>'<button class="opt">'+esc(o)+'</button>').join('')+'</div><div class="fb" id="fb" role="status"></div></div>';
     const bs=[...S.querySelectorAll('.opt')];
     const end=pick=>{if(done)return;done=1;clearInterval(run.iv);bs.forEach(b=>{b.disabled=true;if(b.textContent===Q.a)b.classList.add('good')});
-      const ok=pick&&pick.textContent===Q.a;if(pick&&!ok)pick.classList.add('badx');
-      if(ok){run.score++;const g=(10+Math.round(left/10))*m;run.xp+=g;$('fb').textContent='Correct! +'+Math.round(g)+' XP'}else $('fb').textContent=pick?'Not quite. Answer: '+Q.a:'Time! Answer: '+Q.a;
+      const ok=pick&&pick.textContent===Q.a;fx(ok?'good':'bad');if(pick&&!ok)pick.classList.add('badx');
+      if(ok){run.score++;const g=(10+Math.round(left()/10))*m;run.xp+=g;$('fb').textContent='Correct! +'+Math.round(g)+' XP'}else $('fb').textContent=pick?'Not quite. Answer: '+Q.a:'Time! Answer: '+Q.a;
       run.i++;later(next,ok?900:1700)};
     bs.forEach(b=>b.onclick=()=>end(b));
-    run.iv=setInterval(()=>{left--;const t=$('tm');if(t)t.style.width=(100*left/(secs*10))+'%';if(left<=0)end(null)},100);
+    left=countdown(secs,()=>end(null));
   };
   next();
 }
@@ -810,23 +1001,23 @@ const photoFig=n=>PHOTO[n]?'<figure class="pfig"><img src="'+esc(PHOTO[n][0])+'"
 const fillCredits=()=>{const l=document.getElementById('credlist');if(l&&!l.children.length)l.innerHTML=Object.keys(PHOTO).sort().map(n=>'<li>'+esc(n)+': '+credit(n)+'</li>').join('')};
 fillCredits();document.addEventListener('DOMContentLoaded',fillCredits);
 /* when a photo is showing, wait for the player to tap Next instead of moving on by itself */
-const nextBtn=(fn,last)=>{const me=run,f=$('fb');if(!f)return;f.insertAdjacentHTML('afterend','<button class="big" id="pnext" style="margin-top:10px">'+(last?'See results':'Next ›')+'</button>');const b=$('pnext');b.focus({preventScroll:true});b.onclick=()=>{if(run===me&&!me.dead)fn()}};
+const nextBtn=(fn,last)=>{const me=run,f=$('fb');if(!f)return;f.insertAdjacentHTML('afterend','<button class="big next" id="pnext">'+(last?'See results':'Next ›')+'</button>');const b=$('pnext');b.focus({preventScroll:true});b.onclick=()=>{if(run===me&&!me.dead)fn()}};
 function jersey(){
   const d=di(),secs=[15,12,10,8][d],m=DIFFS[d].m;
   run={i:0,score:0,xp:0,n:10};
   const next=()=>{
     if(run.i>=run.n)return finish(run.score+'/'+run.n,run.score>=8?'You know your numbers.':run.score>=5?'Not bad at all.':'Study those jerseys and run it back.');
     const Q=jerseyQ(d),[,name,,team,yrs]=Q.j,c=TC[team],fig=num=>'<svg class="jfig" viewBox="-140 -205 280 495" role="img" aria-label="'+esc(name)+' in a '+esc(team)+' jersey">'+jerseySVG(c[0],c[1],c[2],team,num,skinOf(name),c[3],LOOK[name])+'</svg>';
-    let left=secs*10,done=0;
-    S.innerHTML=head('<span class="chip">Player '+(run.i+1)+'/'+run.n+'</span><span class="chip">Score '+run.score+'</span>')+'<div class="qbox jbox"><div class="timer"><i id="tm"></i></div><div class="jrow"><div id="jf">'+fig(null)+'</div><div class="jside"><div class="jname">'+esc(name)+'</div><div class="jteam">'+esc(team)+(yrs?' · '+yrs:'')+'</div><p class="jask">What number is hidden on the jersey?</p><div class="jopts">'+Q.o.map(o=>'<button class="opt">'+esc(o)+'</button>').join('')+'</div><div class="fb" id="fb"></div></div></div></div>';
+    let done=0,left;
+    S.innerHTML=head('<span class="chip">Player '+(run.i+1)+'/'+run.n+'</span><span class="chip">Score '+run.score+'</span>')+'<div class="qbox jbox"><div class="timer"><i id="tm"></i></div><div class="jrow"><div id="jf">'+fig(null)+'</div><div class="jside"><div class="jname">'+esc(name)+'</div><div class="jteam">'+esc(team)+(yrs?' · '+yrs:'')+'</div><p class="jask">What number is hidden on the jersey?</p><div class="jopts">'+Q.o.map(o=>'<button class="opt">'+esc(o)+'</button>').join('')+'</div><div class="fb" id="fb" role="status"></div></div></div></div>';
     const bs=[...S.querySelectorAll('.opt')];
     const end=pick=>{if(done)return;done=1;clearInterval(run.iv);bs.forEach(b=>{b.disabled=true;if(b.textContent===Q.a)b.classList.add('good')});
       $('jf').innerHTML=PHOTO[name]?photoFig(name):fig(Q.a);
-      const ok=pick&&pick.textContent===Q.a;if(pick&&!ok)pick.classList.add('badx');
-      if(ok){run.score++;const g=(10+Math.round(left/10))*m;run.xp+=g;$('fb').textContent='Correct! #'+Q.a+' · +'+Math.round(g)+' XP'}else $('fb').textContent=(pick?'Not quite. ':'Time! ')+name+' wore #'+Q.a;
+      const ok=pick&&pick.textContent===Q.a;fx(ok?'good':'bad');if(pick&&!ok)pick.classList.add('badx');
+      if(ok){run.score++;const g=(10+Math.round(left()/10))*m;run.xp+=g;$('fb').textContent='Correct! #'+Q.a+' · +'+Math.round(g)+' XP'}else $('fb').textContent=(pick?'Not quite. ':'Time! ')+name+' wore #'+Q.a;
       run.i++;if(PHOTO[name])nextBtn(next,run.i>=run.n);else later(next,ok?1100:1900)};
     bs.forEach(b=>b.onclick=()=>end(b));
-    run.iv=setInterval(()=>{left--;const t=$('tm');if(t)t.style.width=(100*left/(secs*10))+'%';if(left<=0)end(null)},100);
+    left=countdown(secs,()=>end(null));
   };
   next();
 }
@@ -852,15 +1043,15 @@ function colors(){
     const near=teams.filter(x=>x!==t&&tdist(x,t)>90).sort((a,b)=>tdist(a,t)-tdist(b,t));
     const wrong=shuf(d===0?near:near.slice(0,[0,10,7,5][d])).slice(0,nOpt-1),o=shuf([t,...wrong]);
     const fig=w=>'<svg class="jfig" viewBox="-140 -205 280 495" role="img" aria-label="A jersey in team colors">'+jerseySVG(c[0],c[1],c[2],w,'',null,c[3])+'</svg>';
-    let left=secs*10,done=0;
-    S.innerHTML=head('<span class="chip">Jersey '+(run.i+1)+'/'+run.n+'</span><span class="chip">Score '+run.score+'</span>')+'<div class="qbox jbox"><div class="timer"><i id="tm"></i></div><div class="jrow"><div id="jf">'+fig('')+'</div><div class="jside"><div class="jname">Whose colors?</div><p class="jask">No name, no number. Which team wears this?</p><div class="opts">'+o.map(x=>'<button class="opt">'+esc(x)+'</button>').join('')+'</div><div class="fb" id="fb"></div></div></div></div>';
+    let done=0,left;
+    S.innerHTML=head('<span class="chip">Jersey '+(run.i+1)+'/'+run.n+'</span><span class="chip">Score '+run.score+'</span>')+'<div class="qbox jbox"><div class="timer"><i id="tm"></i></div><div class="jrow"><div id="jf">'+fig('')+'</div><div class="jside"><div class="jname">Whose colors?</div><p class="jask">No name, no number. Which team wears this?</p><div class="opts">'+o.map(x=>'<button class="opt">'+esc(x)+'</button>').join('')+'</div><div class="fb" id="fb" role="status"></div></div></div></div>';
     const bs=[...S.querySelectorAll('.opt')];
     const end=pick=>{if(done)return;done=1;clearInterval(run.iv);bs.forEach(b=>{b.disabled=true;if(b.textContent===t)b.classList.add('good')});$('jf').innerHTML=fig(t);
-      const ok=pick&&pick.textContent===t;if(pick&&!ok)pick.classList.add('badx');
-      if(ok){run.score++;const g=(10+Math.round(left/10))*m;run.xp+=g;$('fb').textContent='Correct! +'+Math.round(g)+' XP'}else $('fb').textContent=(pick?'Not quite. ':'Time! ')+'Those are the '+t+' colors.';
+      const ok=pick&&pick.textContent===t;fx(ok?'good':'bad');if(pick&&!ok)pick.classList.add('badx');
+      if(ok){run.score++;const g=(10+Math.round(left()/10))*m;run.xp+=g;$('fb').textContent='Correct! +'+Math.round(g)+' XP'}else $('fb').textContent=(pick?'Not quite. ':'Time! ')+'Those are the '+t+' colors.';
       run.i++;later(next,ok?1000:1900)};
     bs.forEach(b=>b.onclick=()=>end(b));
-    run.iv=setInterval(()=>{left--;const e=$('tm');if(e)e.style.width=(100*left/(secs*10))+'%';if(left<=0)end(null)},100);
+    left=countdown(secs,()=>end(null));
   };
   next();
 }
@@ -886,12 +1077,12 @@ function whoami(){
     const p=pickUnseen(WHO,x=>'W#'+x.n,ok),o=shuf([p.n,...shuf(WHO.filter(x=>x!==p&&ok(x))).slice(0,3).map(x=>x.n)]);
     let shown=1,done=0;
     const paintC=()=>{$('cl').innerHTML=p.c.slice(0,shown).map((c,k)=>'<li>'+esc(c)+'</li>').join('');const nb=$('nc');nb.disabled=done||shown>=p.c.length;nb.textContent=shown>=p.c.length?'No more clues':'Next clue (−1 pt)';$('wp').textContent='Worth '+Math.max(1,5-shown)+' pts'};
-    S.innerHTML=head('<span class="chip">Player '+(run.i+1)+'/'+run.n+'</span><span class="chip">'+run.pts+' pts</span><span class="chip" id="wp"></span>')+'<div class="qbox"><div class="q">Who am I?</div><ol class="clues" id="cl"></ol><div class="opts">'+o.map(x=>'<button class="opt">'+esc(x)+'</button>').join('')+'</div><div class="row" style="margin-top:12px"><button class="ghost" id="nc"></button></div><div class="fb" id="fb"></div></div>';
+    S.innerHTML=head('<span class="chip">Player '+(run.i+1)+'/'+run.n+'</span><span class="chip">'+run.pts+' pts</span><span class="chip" id="wp"></span>')+'<div class="qbox"><div class="q">Who am I?</div><ol class="clues" id="cl"></ol><div class="opts">'+o.map(x=>'<button class="opt">'+esc(x)+'</button>').join('')+'</div><div class="row" style="margin-top:12px"><button class="ghost" id="nc"></button></div><div class="fb" id="fb" role="status"></div></div>';
     paintC();$('nc').onclick=()=>{if(shown<p.c.length){shown++;paintC()}};
     const bs=[...S.querySelectorAll('.opt')];
     bs.forEach(b=>b.onclick=()=>{if(done)return;
       /* points depend on how many clues were showing when you guessed */
-      const pts=b.textContent===p.n?Math.max(1,5-shown):0;done=1;shown=p.c.length;paintC();
+      const pts=b.textContent===p.n?Math.max(1,5-shown):0;done=1;shown=p.c.length;paintC();fx(pts?'good':'bad');
       bs.forEach(x=>{x.disabled=true;if(x.textContent===p.n)x.classList.add('good')});
       if(pts){run.score++;run.pts+=pts;const g=pts*8*m;run.xp+=g;$('fb').textContent='Correct! +'+pts+' pts · +'+Math.round(g)+' XP'}else{b.classList.add('badx');$('fb').textContent='Not quite. It was '+p.n+'.'}
       if(PHOTO[p.n])$('fb').insertAdjacentHTML('afterend','<div class="wphoto">'+photoFig(p.n)+'</div>');
@@ -915,13 +1106,13 @@ function timeline(){
     if(run.i>=run.n)return finish(run.score+'/20',(run.score>=17?'A walking history book.':run.score>=11?'Nice sense of history.':'History takes practice. Run it back.'));
     let set;for(let k=0;k<50;k++){set=[];for(const ev of shuf(EVENTS)){if(set.every(s=>Math.abs(s[0]-ev[0])>=gap&&s[1].split(' ')[0]!==ev[1].split(' ')[0]))set.push(ev);if(set.length===4)break}if(set.length===4)break}
     const right=[...set].sort((a,b)=>a[0]-b[0]);let order=[],done=0;
-    S.innerHTML=head('<span class="chip">Round '+(run.i+1)+'/'+run.n+'</span><span class="chip">Score '+run.score+'</span>')+'<div class="qbox"><div class="q">Tap in order: oldest first</div><div class="tl">'+set.map((e,k)=>'<button class="tlc" data-k="'+k+'"><b class="tln"></b><span>'+esc(e[1])+'</span><em class="tly"></em></button>').join('')+'</div><div class="row" style="margin-top:12px"><button class="ghost" id="tr">Clear</button></div><div class="fb" id="fb"></div></div>';
+    S.innerHTML=head('<span class="chip">Round '+(run.i+1)+'/'+run.n+'</span><span class="chip">Score '+run.score+'</span>')+'<div class="qbox"><div class="q">Tap in order: oldest first</div><div class="tl">'+set.map((e,k)=>'<button class="tlc" data-k="'+k+'"><b class="tln"></b><span>'+esc(e[1])+'</span><em class="tly"></em></button>').join('')+'</div><div class="row" style="margin-top:12px"><button class="ghost" id="tr">Clear</button></div><div class="fb" id="fb" role="status"></div></div>';
     const cs=[...S.querySelectorAll('.tlc')];
     const paintO=()=>cs.forEach((b,k)=>{const at=order.indexOf(k);b.querySelector('.tln').textContent=at<0?'':at+1;b.classList.toggle('on',at>=0)});
     $('tr').onclick=()=>{if(!done){order=[];paintO()}};
-    cs.forEach((b,k)=>b.onclick=()=>{if(done)return;const at=order.indexOf(k);if(at>=0)order.splice(at,1);else order.push(k);paintO();
+    cs.forEach((b,k)=>b.onclick=()=>{if(done)return;const at=order.indexOf(k);if(at>=0)order.splice(at,1);else order.push(k);paintO();if(order.length<4)fx('tap');
       if(order.length===4){done=1;let ok=0;order.forEach((k2,pos)=>{const good=set[k2]===right[pos];if(good)ok++;cs[k2].classList.add(good?'good':'badx')});
-        cs.forEach((c,k2)=>c.querySelector('.tly').textContent=set[k2][0]);$('tr').disabled=true;
+        cs.forEach((c,k2)=>c.querySelector('.tly').textContent=set[k2][0]);$('tr').disabled=true;fx(ok===4?'win':ok?'good':'bad');
         run.score+=ok;const g=ok*12*m+(ok===4?20*m:0);run.xp+=g;
         $('fb').textContent=(ok===4?'Perfect order! ':ok+' of 4 in the right spot. ')+'+'+Math.round(g)+' XP · Right order: '+right.map(r=>r[0]).join(' → ');
         run.i++;later(next,ok===4?2200:4200)}});
@@ -940,9 +1131,10 @@ const CATS=(()=>{const c={},pd={},add=(k,n,d)=>{(c[k]=c[k]||new Set()).add(n);pd
   return{c,pd}})();
 function makePuzzle(d){
   /* easier levels use the most famous players that fit; if no puzzle fits, allow less famous ones */
-  const keys=Object.keys(CATS.c),pd=n=>CATS.pd[n]??2;
-  for(let maxPD=[2,2,3,3][d];maxPD<=9;maxPD+=7)for(let t=0;t<800;t++){
-    const ks=shuf(keys).slice(0,4),groups=[];
+  const pd=n=>CATS.pd[n]??2;
+  for(const maxPD of [[2,2,3,3][d],9])for(let t=0;t<4000;t++){
+    /* only categories with at least 4 suitable players can ever work, so only try those */
+    const keys=makePuzzle[maxPD]||(makePuzzle[maxPD]=Object.keys(CATS.c).filter(k=>[...CATS.c[k]].filter(n=>pd(n)<=maxPD).length>=4)),ks=shuf(keys).slice(0,4),groups=[];
     for(const k of ks){
       const only=shuf([...CATS.c[k]].filter(n=>pd(n)<=maxPD&&ks.every(o=>o===k||!CATS.c[o].has(n))));
       if(only.length<4)break;if(d<2)only.sort((a,b)=>pd(a)-pd(b));groups.push({k,ns:only.slice(0,4)});
@@ -957,8 +1149,8 @@ function connect(){
   const draw=()=>{
     const open=run.told.filter(k=>!run.found.some(g=>g.k===k));
     const solved=run.found.map((g,i)=>'<div class="cg" style="background:'+GCOL[i]+'"><b>'+esc(g.k)+'</b><span>'+g.ns.map(esc).join(' · ')+'</span></div>').join('');
-    S.innerHTML=head('<span class="chip">'+run.found.length+'/4 groups</span><span class="chip">Mistakes left '+'●'.repeat(lives-run.miss)+'</span>')+'<div class="qbox"><p class="jask" style="margin-top:0">Find 4 groups of 4 players that share something. Stuck? Tap Hint.</p>'+(open.length?'<div class="hints">💡 Groups to find: '+open.map(k=>'<span class="hchip" style="border-color:'+GCOL[G.findIndex(g=>g.k===k)]+'">'+esc(k)+'</span>').join('')+'</div>':'')+solved+'<div class="cgrid">'+run.tiles.map(n=>'<button class="ct'+(run.sel.includes(n)?' on':'')+'"'+(run.pins[n]!=null?' style="box-shadow:inset 0 -6px 0 '+GCOL[run.pins[n]]+'"':'')+'>'+esc(n)+'</button>').join('')+'</div><div class="row" style="margin-top:12px"><button class="big" id="csub"'+(run.sel.length===4?'':' disabled')+'>Submit</button><button class="ghost" id="cshu">Shuffle</button><button class="ghost" id="cclr">Deselect</button><button class="ghost" id="chint">💡 Hint</button></div><div class="fb" id="fb">'+(run.msg||'')+'</div></div>';
-    S.querySelectorAll('.ct').forEach(b=>b.onclick=()=>{const n=b.textContent,i=run.sel.indexOf(n);if(i>=0)run.sel.splice(i,1);else if(run.sel.length<4)run.sel.push(n);run.msg='';draw()});
+    S.innerHTML=head('<span class="chip">'+run.found.length+'/4 groups</span><span class="chip">Mistakes left '+'●'.repeat(lives-run.miss)+'</span>')+'<div class="qbox conbox"><p class="jask" style="margin-top:0">Find 4 groups of 4 players that share something. Stuck? Tap Hint.</p>'+(open.length?'<div class="hints">💡 Groups to find: '+open.map(k=>'<span class="hchip" style="border-color:'+GCOL[G.findIndex(g=>g.k===k)]+'">'+esc(k)+'</span>').join('')+'</div>':'')+solved+'<div class="cgrid">'+run.tiles.map(n=>'<button class="ct'+(/\S{12,}/.test(n)?' long':'')+(run.sel.includes(n)?' on':'')+'"'+(run.pins[n]!=null?' style="box-shadow:inset 0 -6px 0 '+GCOL[run.pins[n]]+'"':'')+'>'+esc(n)+'</button>').join('')+'</div><div class="row" style="margin-top:12px"><button class="big" id="csub"'+(run.sel.length===4?'':' disabled')+'>Submit</button><button class="ghost" id="cshu">Shuffle</button><button class="ghost" id="cclr">Deselect</button><button class="ghost" id="chint">💡 Hint</button></div><div class="fb" id="fb" role="status">'+(run.msg||'')+'</div></div>';
+    S.querySelectorAll('.ct').forEach(b=>b.onclick=()=>{const n=b.textContent,i=run.sel.indexOf(n);if(i>=0)run.sel.splice(i,1);else if(run.sel.length<4)run.sel.push(n);run.msg='';fx('tap');draw()});
     $('cshu').onclick=()=>{run.tiles=shuf(run.tiles);draw()};$('cclr').onclick=()=>{run.sel=[];draw()};
     $('csub').onclick=submit;$('chint').onclick=hint;
   };
@@ -972,7 +1164,7 @@ function connect(){
     run.hints++;draw();
   };
   const submit=()=>{    const g=G.find(g=>!run.found.includes(g)&&run.sel.every(n=>g.ns.includes(n)));
-    if(g){run.found.push(g);run.tiles=run.tiles.filter(n=>!g.ns.includes(n));run.sel=[];const x=25*m;run.xp+=x;run.msg='Found it: '+g.k+'! +'+Math.round(x)+' XP';
+    fx(g?'good':'bad');if(g){run.found.push(g);run.tiles=run.tiles.filter(n=>!g.ns.includes(n));run.sel=[];const x=25*m;run.xp+=x;run.msg='Found it: '+g.k+'! +'+Math.round(x)+' XP';
       if(run.found.length===4){draw();const bonus=Math.max(0,(lives-run.miss)*10-run.hints*8)*m;run.xp+=bonus;return later(()=>finish('4/4',(run.miss?run.miss+' mistake'+(run.miss>1?'s':'')+'. ':'Flawless! ')+(run.hints?run.hints+' hint'+(run.hints>1?'s':'')+' used. ':'')+'+'+Math.round(bonus)+' XP for mistakes left.'),1600)}}
     else{run.miss++;const close=G.some(g=>!run.found.includes(g)&&run.sel.filter(n=>g.ns.includes(n)).length===3);run.msg=close?'One away…':'Not a group.';
       if(run.miss>=lives){const got=run.found.length;G.forEach(g=>{if(!run.found.includes(g))run.found.push(g)});run.tiles=[];run.sel=[];run.msg='Out of mistakes. Here are all 4 groups.';draw();return later(()=>finish(got+'/4','You found '+got+' of 4 groups. Run it back with a new puzzle!'),4500)}}
@@ -1006,8 +1198,8 @@ function deepcut(){
     const k=pickUnseen(DCATS,x=>'K#'+x,x=>CATS.c[x].size>=minSize),valid=[...CATS.c[k]];
     /* depth = share of valid answers that are more famous than yours */
     const depthOf=n=>Math.round(12+88*valid.filter(x=>(FAME[x]||0)>(FAME[n]||0)).length/Math.max(1,valid.length-1));
-    let left=secs*10,done=0;
-    S.innerHTML=head('<span class="chip">Q '+(run.i+1)+'/'+run.n+'</span><span class="chip">Depth '+run.score+'</span>')+'<div class="qbox"><div class="timer"><i id="tm"></i></div><div class="dcrow"><div class="well" id="well"><div class="lv" style="top:12%">Surface</div><div class="lv" style="top:40%">Deep</div><div class="lv" style="top:70%">Deeper</div><div class="lv" style="top:92%">Deepest</div><div class="dball" id="ball"></div></div><div class="dside"><div class="q">'+esc(DPROMPT(k))+'</div><p class="jask">'+valid.length+' answers on the board. The rarer your pick, the deeper the ball goes.</p><form id="df" autocomplete="off"><div class="dwrap"><input id="di" placeholder="Start typing a player’s name" aria-label="Your answer" role="combobox" aria-autocomplete="list" aria-controls="dsug" aria-expanded="false" autocapitalize="words" spellcheck="false"><div class="dsug" id="dsug" role="listbox"></div></div><button class="big" id="dgo">Shoot</button></form><div class="fb" id="fb"></div><div id="dreveal"></div></div></div></div>';
+    let done=0,left;
+    S.innerHTML=head('<span class="chip">Q '+(run.i+1)+'/'+run.n+'</span><span class="chip">Depth '+run.score+'</span>')+'<div class="qbox"><div class="timer"><i id="tm"></i></div><div class="dcrow"><div class="well" id="well"><div class="lv" style="top:12%">Surface</div><div class="lv" style="top:40%">Deep</div><div class="lv" style="top:70%">Deeper</div><div class="lv" style="top:92%">Deepest</div><div class="dball" id="ball"></div></div><div class="dside"><div class="q">'+esc(DPROMPT(k))+'</div><p class="jask">'+valid.length+' answers on the board. The rarer your pick, the deeper the ball goes.</p><form id="df" autocomplete="off"><div class="dwrap"><input id="di" placeholder="Start typing a player’s name" aria-label="Your answer" role="combobox" aria-autocomplete="list" aria-controls="dsug" aria-expanded="false" autocapitalize="words" spellcheck="false"><div class="dsug" id="dsug" role="listbox"></div></div><button class="big" id="dgo">Shoot</button></form><div class="fb" id="fb" role="status"></div><div id="dreveal"></div></div></div></div>';
     const inp=$('di'),sug=$('dsug');setTimeout(()=>inp.focus({preventScroll:true}),50);
     /* live suggestions from every player the game knows (not only right answers, so it gives nothing away).
        Names starting with what you typed come first, then names where any word starts with it, then anywhere. */
@@ -1020,17 +1212,17 @@ function deepcut(){
     inp.onkeydown=e=>{if(!list.length)return;if(e.key==='ArrowDown'){e.preventDefault();hi=(hi+1)%list.length;paintS()}else if(e.key==='ArrowUp'){e.preventDefault();hi=(hi-1+list.length)%list.length;paintS()}else if(e.key==='Enter'&&hi>=0){e.preventDefault();inp.value=list[hi];list=[];paintS();$('df').requestSubmit()}else if(e.key==='Escape'){list=[];paintS()}};
     sug.onpointerdown=e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();inp.value=b.dataset.n;list=[];paintS();$('df').requestSubmit()};
     const end=(name,why)=>{if(done)return;done=1;clearInterval(run.iv);list=[];paintS();inp.disabled=true;$('dgo').disabled=true;
-      const ok=name&&valid.includes(name),dep=ok?depthOf(name):0,ball=$('ball');
+      const ok=name&&valid.includes(name),dep=ok?depthOf(name):0,ball=$('ball');fx(ok?'good':'bad');
       if(ok){ball.style.top='calc('+dep+'% - 18px)';run.score+=dep;const g=dep*.6*m;run.xp+=g;$('fb').textContent=name+' sinks to '+dep+'% deep! +'+Math.round(g)+' XP'}
       else{ball.classList.add('air');$('fb').textContent='AIRBALL! '+(why||(name+' isn’t on the board for this one.'))}
       const deepest=[...valid].sort((a,b)=>(FAME[a]||0)-(FAME[b]||0));
-      $('dreveal').innerHTML='<p class="jask">Deepest answers: <b>'+deepest.slice(0,3).map(esc).join(', ')+'</b><br>Most common: '+deepest.slice(-3).reverse().map(esc).join(', ')+'</p><button class="ghost" id="dnext">'+(run.i+1>=run.n?'See results':'Next question')+'</button>';
+      $('dreveal').innerHTML='<p class="jask">Deepest answers: <b>'+deepest.slice(0,3).map(esc).join(', ')+'</b><br>Most common: '+deepest.slice(-3).reverse().map(esc).join(', ')+'</p><button class="big next" id="dnext">'+(run.i+1>=run.n?'See results':'Next question')+'</button>';
       run.i++;$('dnext').onclick=()=>{if(run&&!run.dead)next()}};
     $('df').onsubmit=e=>{e.preventDefault();if(done)return;const v=inp.value.trim();if(!v)return;
       const n=findName(v,valid);
       if(!n){$('fb').textContent='We don’t know “'+v+'” (or it matches more than one player). Try a full name.';return}
       end(n)};
-    run.iv=setInterval(()=>{left--;const t=$('tm');if(t)t.style.width=(100*left/(secs*10))+'%';if(left<=0)end(null,'Time ran out.')},100);
+    left=countdown(secs,()=>end(null,'Time ran out.'));
   };
   next();
 }
@@ -1142,17 +1334,17 @@ function jumper(){
     const sh=pickUnseen(SHOTS,x=>'S#'+x[1],x=>x[0]>=lo&&x[0]<=hi),[,name,F,hints]=sh;
     const o=shuf([name,...shuf(SHOTS.filter(x=>x!==sh&&x[0]>=lo&&x[0]<=hi+(d>=2?1:0))).slice(0,nOpt-1).map(x=>x[1])]);
     let shown=d===0?1:0,done=0,t0=performance.now();const me=run;
-    S.innerHTML=head('<span class="chip">Shot '+(run.i+1)+'/'+run.n+'</span><span class="chip">'+run.pts+' pts</span><span class="chip" id="jw"></span>')+'<div class="qbox" style="max-width:860px"><canvas id="jcv" width="820" height="500" style="width:100%;height:auto;border-radius:14px;display:block" aria-label="A silhouette taking a signature jump shot"></canvas><div class="q" style="margin-top:12px">Whose jump shot is this?</div><ol class="clues" id="jh"></ol><div class="opts">'+o.map(x=>'<button class="opt">'+esc(x)+'</button>').join('')+'</div><div class="row" style="margin-top:12px"><button class="ghost" id="jhint"></button><button class="ghost" id="jrep">↻ Replay</button></div><div class="fb" id="fb"></div></div>';
+    S.innerHTML=head('<span class="chip">Shot '+(run.i+1)+'/'+run.n+'</span><span class="chip">'+run.pts+' pts</span><span class="chip" id="jw"></span>')+'<div class="qbox jumpbox"><canvas id="jcv" width="820" height="500" aria-label="A silhouette taking a signature jump shot"></canvas><div class="q" style="margin-top:12px">Whose jump shot is this?</div><ol class="clues" id="jh"></ol><div class="opts">'+o.map(x=>'<button class="opt">'+esc(x)+'</button>').join('')+'</div><div class="row" style="margin-top:12px"><button class="ghost" id="jhint"></button><button class="ghost" id="jrep">↻ Replay</button></div><div class="fb" id="fb" role="status"></div></div>';
     const paintH=()=>{$('jh').innerHTML=hints.slice(0,shown).map(x=>'<li>'+esc(x)+'</li>').join('');const b=$('jhint');b.disabled=done||shown>=hints.length;b.textContent=shown>=hints.length?'No more hints':'💡 Hint (−1 pt)';$('jw').textContent='Worth '+Math.max(1,3-(shown-(d===0?1:0)))+' pts'};
     paintH();$('jhint').onclick=()=>{if(shown<hints.length){shown++;paintH()}};$('jrep').onclick=()=>{t0=performance.now()};
     const cv=$('jcv'),c=cv.getContext('2d');
     const frame=now=>{if(run!==me||me.dead||!$('jcv'))return;jumperScene(c,F,(now-t0)/1000);me.raf=requestAnimationFrame(frame)};me.raf=requestAnimationFrame(frame);
     const bs=[...S.querySelectorAll('.opt')];
-    bs.forEach(b=>b.onclick=()=>{if(done)return;const pts=b.textContent===name?Math.max(1,3-(shown-(d===0?1:0))):0;done=1;shown=hints.length;paintH();
+    bs.forEach(b=>b.onclick=()=>{if(done)return;const pts=b.textContent===name?Math.max(1,3-(shown-(d===0?1:0))):0;done=1;shown=hints.length;paintH();fx(pts?'good':'bad');
       bs.forEach(x=>{x.disabled=true;if(x.textContent===name)x.classList.add('good')});
       if(pts){run.score++;run.pts+=pts;const g=pts*10*m;run.xp+=g;$('fb').textContent='Correct! That’s '+name+'. +'+pts+' pts · +'+Math.round(g)+' XP'}else{b.classList.add('badx');$('fb').textContent='Not quite. That was '+name+'’s jumper.'}
       if(PHOTO[name])$('fb').insertAdjacentHTML('afterend','<div class="wphoto">'+photoFig(name)+'</div>');
-      $('fb').insertAdjacentHTML('afterend','<button class="big" id="jnext" style="margin-top:10px">'+(run.i+1>=run.n?'See results':'Next shot')+'</button>');
+      $('fb').insertAdjacentHTML('afterend','<button class="big next" id="jnext">'+(run.i+1>=run.n?'See results':'Next shot')+'</button>');
       run.i++;$('jnext').onclick=()=>{if(run===me&&!me.dead){cancelAnimationFrame(me.raf);next()}}});
   };
   next();
@@ -1162,14 +1354,14 @@ function jumper(){
 function blitz(){
   const d=di(),m=DIFFS[d].m;run={score:0,streak:0,xp:0,left:450,n:0};let Q;
   const draw=()=>{Q=blitzQ(d);$('bq').textContent=Q.q};
-  S.innerHTML=head('<span class="chip" id="bt">45s</span><span class="chip" id="bs">0 pts</span><span class="chip" id="bk">Streak 0</span>')+'<div class="qbox"><div class="timer"><i id="tm"></i></div><p style="color:#bba894;margin:4px 0">True or false?</p><div class="q" id="bq"></div><div class="tf"><button class="t" data-a="1">True</button><button class="f" data-a="0">False</button></div><div class="fb" id="fb">Keys: T / F or ← →</div></div>';
-  const ans=v=>{if(!run||run.dead)return;run.n++;if(v===Q.t){run.streak++;const p=1+Math.floor(run.streak/3);run.score+=p;run.xp+=6*p*m;$('fb').textContent='✓ +'+p}else{run.streak=0;$('fb').textContent='✗ It was '+(Q.t?'true':'false')}
+  S.innerHTML=head('<span class="chip" id="bt">45s</span><span class="chip" id="bs">0 pts</span><span class="chip" id="bk">Streak 0</span>')+'<div class="qbox blitz"><div class="timer"><i id="tm"></i></div><p style="color:#bba894;margin:4px 0">True or false?</p><div class="q" id="bq"></div><div class="tf"><button class="t" data-a="1">True</button><button class="f" data-a="0">False</button></div><div class="fb" id="fb" role="status"><span class="keys">Keys: T / F or ← →</span></div></div>';
+  const ans=v=>{if(!run||run.dead)return;run.n++;fx(v===Q.t?'good':'bad');if(v===Q.t){run.streak++;const p=1+Math.floor(run.streak/3);run.score+=p;run.xp+=6*p*m;$('fb').textContent='✓ +'+p}else{run.streak=0;$('fb').textContent='✗ It was '+(Q.t?'true':'false')}
     $('bs').textContent=run.score+' pts';$('bk').textContent='Streak '+run.streak+(run.streak>=3?' 🔥':'');draw()};
   S.querySelectorAll('.tf button').forEach(b=>b.onclick=()=>ans(b.dataset.a==='1'));
   run.key=e=>{if(!run||run.dead||sel.g!=='blitz')return;const k=e.key.toLowerCase();if(k==='t'||k==='arrowleft')ans(true);if(k==='f'||k==='arrowright')ans(false)};
   addEventListener('keydown',run.key);const kf=run.key;
   draw();
-  run.iv=setInterval(()=>{run.left--;$('tm').style.width=(run.left/4.5)+'%';$('bt').textContent=Math.ceil(run.left/10)+'s';if(run.left<=0){removeEventListener('keydown',kf);finish(run.score,run.n+' answered. Points grow with your streak.')}},100);
+  run.iv=setInterval(()=>{if(document.hidden)return;run.left--;$('tm').style.width=(run.left/4.5)+'%';$('bt').textContent=Math.ceil(run.left/10)+'s';if(run.left<=0){removeEventListener('keydown',kf);finish(run.score,run.n+' answered. Points grow with your streak.')}},100);
 }
 
 /* ---------- 3D court for Shot Clock (WebGL2, no libraries). Units are meters; the rim centre is above x=0, z=0, the shooter stands at z≈4. ---------- */
@@ -1398,14 +1590,14 @@ precision mediump float;void main(){}`;
 /* shooter */
 function shooter(){
   const d=di(),m=DIFFS[d].m,W=[.24,.17,.12,.075][d],SP=[.75,1.05,1.4,1.85][d];
-  S.innerHTML=head('<span class="chip" id="ss">Shot 1/10</span><span class="chip" id="sm">0 made</span>')+'<div class="court" id="court"><canvas id="cv" aria-label="3D shooting game: press Space or tap to shoot when the needle is in the green zone"></canvas><div class="cmsg" id="cmsg" aria-live="polite"></div><div class="meter" aria-hidden="true"><i class="z" id="mz"><b></b></i><i class="nd" id="nd"></i></div></div><div class="fb" id="fb">Tap the court or press Space when the needle is in the green.</div>';
+  S.innerHTML=head('<span class="chip" id="ss">Shot 1/10</span><span class="chip" id="sm">0 made</span>')+'<div class="court" id="court"><canvas id="cv" aria-label="3D shooting game: press Space or tap to shoot when the needle is in the green zone"></canvas><div class="cmsg" id="cmsg" aria-live="polite"></div><div class="meter" aria-hidden="true"><i class="z" id="mz"><b></b></i><i class="nd" id="nd"></i></div></div><div class="fb" id="fb" role="status">Tap the court when the needle is in the green.<span class="keys"> Or press Space.</span></div>';
   const cv=$('cv'),G3=court3D(cv);if(!G3)return shooter2D();
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,me=run={shot:0,made:0,xp:0,needle:0,dir:1,zone:.5,state:'aim',perfect:0,t0:performance.now()};
   let b=null,acc=0,cam={eye:[.95,2.25,7.1],at:[0,2.62,0],fov:.72},shake=0,time=0,hold=0,cheer=0;
   const newZone=()=>{me.zone=R(Math.round(W*100/2+5),Math.round(100-W*100/2-5))/100;$('mz').style.cssText='left:'+(me.zone-W/2)*100+'%;width:'+W*100+'%'};newZone();
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!G3.dead&&run===me&&!me.dead){cancelAnimationFrame(me.raf);removeEventListener('keydown',me.key);me.dead=1;shooter2D()}});
   const say=(t,c)=>{const e=$('cmsg');e.textContent=t;e.className='cmsg '+(c||'')+(t?' on':'')};
-  function reveal(){me.shown=1;const r=me.res;$('sm').textContent=me.made+' made';say(r.txt,r.k<2?'ok':'no');$('fb').textContent=r.txt}
+  function reveal(){me.shown=1;const r=me.res;fx(r.k===2?'bad':'swish');$('sm').textContent=me.made+' made';say(r.txt,r.k<2?'ok':'no');$('fb').textContent=r.txt}
   function loop(now){
     if(run!==me||me.dead)return;const ms=now-me.t0,dt=Math.min(.05,ms/1000);me.t0=now;time+=dt;
     if(me.state==='aim'){me.needle+=me.dir*SP*dt;if(me.needle>1){me.needle=1;me.dir=-1}if(me.needle<0){me.needle=0;me.dir=1}$('nd').style.left=me.needle*100+'%'}
@@ -1430,7 +1622,7 @@ function shooter(){
 /* flat version, used only where 3D graphics are not available */
 function shooter2D(){
   const d=di(),m=DIFFS[d].m,W=[.24,.17,.12,.075][d],SP=[.75,1.05,1.4,1.85][d];
-  S.innerHTML=head('<span class="chip" id="ss">Shot 1/10</span><span class="chip" id="sm">0 made</span>')+'<canvas id="cv" width="820" height="440" aria-label="Shooting game: press Space or tap to shoot when the needle is in the green zone"></canvas><div class="fb" id="fb">Tap the court or press Space when the needle is in the green.</div>';
+  S.innerHTML=head('<span class="chip" id="ss">Shot 1/10</span><span class="chip" id="sm">0 made</span>')+'<canvas id="cv" width="820" height="440" aria-label="Shooting game: press Space or tap to shoot when the needle is in the green zone"></canvas><div class="fb" id="fb" role="status">Tap the court when the needle is in the green.<span class="keys"> Or press Space.</span></div>';
   const cv=$('cv'),c=cv.getContext('2d');
   run={shot:0,made:0,xp:0,needle:0,dir:1,zone:.5,state:'aim',ball:null,t0:performance.now(),msg:'',perfect:0};
   const newZone=()=>{run.zone=R(Math.round(W*100/2+5),Math.round(100-W*100/2-5))/100};newZone();

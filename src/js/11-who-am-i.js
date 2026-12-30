@@ -19,12 +19,12 @@ function whoami(){
     const p=pickUnseen(WHO,x=>'W#'+x.n,ok),o=shuf([p.n,...shuf(WHO.filter(x=>x!==p&&ok(x))).slice(0,3).map(x=>x.n)]);
     let shown=1,done=0;
     const paintC=()=>{$('cl').innerHTML=p.c.slice(0,shown).map((c,k)=>'<li>'+esc(c)+'</li>').join('');const nb=$('nc');nb.disabled=done||shown>=p.c.length;nb.textContent=shown>=p.c.length?'No more clues':'Next clue (−1 pt)';$('wp').textContent='Worth '+Math.max(1,5-shown)+' pts'};
-    S.innerHTML=head('<span class="chip">Player '+(run.i+1)+'/'+run.n+'</span><span class="chip">'+run.pts+' pts</span><span class="chip" id="wp"></span>')+'<div class="qbox"><div class="q">Who am I?</div><ol class="clues" id="cl"></ol><div class="opts">'+o.map(x=>'<button class="opt">'+esc(x)+'</button>').join('')+'</div><div class="row" style="margin-top:12px"><button class="ghost" id="nc"></button></div><div class="fb" id="fb"></div></div>';
+    S.innerHTML=head('<span class="chip">Player '+(run.i+1)+'/'+run.n+'</span><span class="chip">'+run.pts+' pts</span><span class="chip" id="wp"></span>')+'<div class="qbox"><div class="q">Who am I?</div><ol class="clues" id="cl"></ol><div class="opts">'+o.map(x=>'<button class="opt">'+esc(x)+'</button>').join('')+'</div><div class="row" style="margin-top:12px"><button class="ghost" id="nc"></button></div><div class="fb" id="fb" role="status"></div></div>';
     paintC();$('nc').onclick=()=>{if(shown<p.c.length){shown++;paintC()}};
     const bs=[...S.querySelectorAll('.opt')];
     bs.forEach(b=>b.onclick=()=>{if(done)return;
       /* points depend on how many clues were showing when you guessed */
-      const pts=b.textContent===p.n?Math.max(1,5-shown):0;done=1;shown=p.c.length;paintC();
+      const pts=b.textContent===p.n?Math.max(1,5-shown):0;done=1;shown=p.c.length;paintC();fx(pts?'good':'bad');
       bs.forEach(x=>{x.disabled=true;if(x.textContent===p.n)x.classList.add('good')});
       if(pts){run.score++;run.pts+=pts;const g=pts*8*m;run.xp+=g;$('fb').textContent='Correct! +'+pts+' pts · +'+Math.round(g)+' XP'}else{b.classList.add('badx');$('fb').textContent='Not quite. It was '+p.n+'.'}
       if(PHOTO[p.n])$('fb').insertAdjacentHTML('afterend','<div class="wphoto">'+photoFig(p.n)+'</div>');

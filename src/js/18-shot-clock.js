@@ -1,14 +1,14 @@
 /* shooter */
 function shooter(){
   const d=di(),m=DIFFS[d].m,W=[.24,.17,.12,.075][d],SP=[.75,1.05,1.4,1.85][d];
-  S.innerHTML=head('<span class="chip" id="ss">Shot 1/10</span><span class="chip" id="sm">0 made</span>')+'<div class="court" id="court"><canvas id="cv" aria-label="3D shooting game: press Space or tap to shoot when the needle is in the green zone"></canvas><div class="cmsg" id="cmsg" aria-live="polite"></div><div class="meter" aria-hidden="true"><i class="z" id="mz"><b></b></i><i class="nd" id="nd"></i></div></div><div class="fb" id="fb">Tap the court or press Space when the needle is in the green.</div>';
+  S.innerHTML=head('<span class="chip" id="ss">Shot 1/10</span><span class="chip" id="sm">0 made</span>')+'<div class="court" id="court"><canvas id="cv" aria-label="3D shooting game: press Space or tap to shoot when the needle is in the green zone"></canvas><div class="cmsg" id="cmsg" aria-live="polite"></div><div class="meter" aria-hidden="true"><i class="z" id="mz"><b></b></i><i class="nd" id="nd"></i></div></div><div class="fb" id="fb" role="status">Tap the court when the needle is in the green.<span class="keys"> Or press Space.</span></div>';
   const cv=$('cv'),G3=court3D(cv);if(!G3)return shooter2D();
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,me=run={shot:0,made:0,xp:0,needle:0,dir:1,zone:.5,state:'aim',perfect:0,t0:performance.now()};
   let b=null,acc=0,cam={eye:[.95,2.25,7.1],at:[0,2.62,0],fov:.72},shake=0,time=0,hold=0,cheer=0;
   const newZone=()=>{me.zone=R(Math.round(W*100/2+5),Math.round(100-W*100/2-5))/100;$('mz').style.cssText='left:'+(me.zone-W/2)*100+'%;width:'+W*100+'%'};newZone();
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!G3.dead&&run===me&&!me.dead){cancelAnimationFrame(me.raf);removeEventListener('keydown',me.key);me.dead=1;shooter2D()}});
   const say=(t,c)=>{const e=$('cmsg');e.textContent=t;e.className='cmsg '+(c||'')+(t?' on':'')};
-  function reveal(){me.shown=1;const r=me.res;$('sm').textContent=me.made+' made';say(r.txt,r.k<2?'ok':'no');$('fb').textContent=r.txt}
+  function reveal(){me.shown=1;const r=me.res;fx(r.k===2?'bad':'swish');$('sm').textContent=me.made+' made';say(r.txt,r.k<2?'ok':'no');$('fb').textContent=r.txt}
   function loop(now){
     if(run!==me||me.dead)return;const ms=now-me.t0,dt=Math.min(.05,ms/1000);me.t0=now;time+=dt;
     if(me.state==='aim'){me.needle+=me.dir*SP*dt;if(me.needle>1){me.needle=1;me.dir=-1}if(me.needle<0){me.needle=0;me.dir=1}$('nd').style.left=me.needle*100+'%'}
@@ -33,7 +33,7 @@ function shooter(){
 /* flat version, used only where 3D graphics are not available */
 function shooter2D(){
   const d=di(),m=DIFFS[d].m,W=[.24,.17,.12,.075][d],SP=[.75,1.05,1.4,1.85][d];
-  S.innerHTML=head('<span class="chip" id="ss">Shot 1/10</span><span class="chip" id="sm">0 made</span>')+'<canvas id="cv" width="820" height="440" aria-label="Shooting game: press Space or tap to shoot when the needle is in the green zone"></canvas><div class="fb" id="fb">Tap the court or press Space when the needle is in the green.</div>';
+  S.innerHTML=head('<span class="chip" id="ss">Shot 1/10</span><span class="chip" id="sm">0 made</span>')+'<canvas id="cv" width="820" height="440" aria-label="Shooting game: press Space or tap to shoot when the needle is in the green zone"></canvas><div class="fb" id="fb" role="status">Tap the court when the needle is in the green.<span class="keys"> Or press Space.</span></div>';
   const cv=$('cv'),c=cv.getContext('2d');
   run={shot:0,made:0,xp:0,needle:0,dir:1,zone:.5,state:'aim',ball:null,t0:performance.now(),msg:'',perfect:0};
   const newZone=()=>{run.zone=R(Math.round(W*100/2+5),Math.round(100-W*100/2-5))/100};newZone();

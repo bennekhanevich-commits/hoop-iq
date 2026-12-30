@@ -23,8 +23,8 @@ function deepcut(){
     const k=pickUnseen(DCATS,x=>'K#'+x,x=>CATS.c[x].size>=minSize),valid=[...CATS.c[k]];
     /* depth = share of valid answers that are more famous than yours */
     const depthOf=n=>Math.round(12+88*valid.filter(x=>(FAME[x]||0)>(FAME[n]||0)).length/Math.max(1,valid.length-1));
-    let left=secs*10,done=0;
-    S.innerHTML=head('<span class="chip">Q '+(run.i+1)+'/'+run.n+'</span><span class="chip">Depth '+run.score+'</span>')+'<div class="qbox"><div class="timer"><i id="tm"></i></div><div class="dcrow"><div class="well" id="well"><div class="lv" style="top:12%">Surface</div><div class="lv" style="top:40%">Deep</div><div class="lv" style="top:70%">Deeper</div><div class="lv" style="top:92%">Deepest</div><div class="dball" id="ball"></div></div><div class="dside"><div class="q">'+esc(DPROMPT(k))+'</div><p class="jask">'+valid.length+' answers on the board. The rarer your pick, the deeper the ball goes.</p><form id="df" autocomplete="off"><div class="dwrap"><input id="di" placeholder="Start typing a player’s name" aria-label="Your answer" role="combobox" aria-autocomplete="list" aria-controls="dsug" aria-expanded="false" autocapitalize="words" spellcheck="false"><div class="dsug" id="dsug" role="listbox"></div></div><button class="big" id="dgo">Shoot</button></form><div class="fb" id="fb"></div><div id="dreveal"></div></div></div></div>';
+    let done=0,left;
+    S.innerHTML=head('<span class="chip">Q '+(run.i+1)+'/'+run.n+'</span><span class="chip">Depth '+run.score+'</span>')+'<div class="qbox"><div class="timer"><i id="tm"></i></div><div class="dcrow"><div class="well" id="well"><div class="lv" style="top:12%">Surface</div><div class="lv" style="top:40%">Deep</div><div class="lv" style="top:70%">Deeper</div><div class="lv" style="top:92%">Deepest</div><div class="dball" id="ball"></div></div><div class="dside"><div class="q">'+esc(DPROMPT(k))+'</div><p class="jask">'+valid.length+' answers on the board. The rarer your pick, the deeper the ball goes.</p><form id="df" autocomplete="off"><div class="dwrap"><input id="di" placeholder="Start typing a player’s name" aria-label="Your answer" role="combobox" aria-autocomplete="list" aria-controls="dsug" aria-expanded="false" autocapitalize="words" spellcheck="false"><div class="dsug" id="dsug" role="listbox"></div></div><button class="big" id="dgo">Shoot</button></form><div class="fb" id="fb" role="status"></div><div id="dreveal"></div></div></div></div>';
     const inp=$('di'),sug=$('dsug');setTimeout(()=>inp.focus({preventScroll:true}),50);
     /* live suggestions from every player the game knows (not only right answers, so it gives nothing away).
        Names starting with what you typed come first, then names where any word starts with it, then anywhere. */
@@ -37,17 +37,17 @@ function deepcut(){
     inp.onkeydown=e=>{if(!list.length)return;if(e.key==='ArrowDown'){e.preventDefault();hi=(hi+1)%list.length;paintS()}else if(e.key==='ArrowUp'){e.preventDefault();hi=(hi-1+list.length)%list.length;paintS()}else if(e.key==='Enter'&&hi>=0){e.preventDefault();inp.value=list[hi];list=[];paintS();$('df').requestSubmit()}else if(e.key==='Escape'){list=[];paintS()}};
     sug.onpointerdown=e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();inp.value=b.dataset.n;list=[];paintS();$('df').requestSubmit()};
     const end=(name,why)=>{if(done)return;done=1;clearInterval(run.iv);list=[];paintS();inp.disabled=true;$('dgo').disabled=true;
-      const ok=name&&valid.includes(name),dep=ok?depthOf(name):0,ball=$('ball');
+      const ok=name&&valid.includes(name),dep=ok?depthOf(name):0,ball=$('ball');fx(ok?'good':'bad');
       if(ok){ball.style.top='calc('+dep+'% - 18px)';run.score+=dep;const g=dep*.6*m;run.xp+=g;$('fb').textContent=name+' sinks to '+dep+'% deep! +'+Math.round(g)+' XP'}
       else{ball.classList.add('air');$('fb').textContent='AIRBALL! '+(why||(name+' isn’t on the board for this one.'))}
       const deepest=[...valid].sort((a,b)=>(FAME[a]||0)-(FAME[b]||0));
-      $('dreveal').innerHTML='<p class="jask">Deepest answers: <b>'+deepest.slice(0,3).map(esc).join(', ')+'</b><br>Most common: '+deepest.slice(-3).reverse().map(esc).join(', ')+'</p><button class="ghost" id="dnext">'+(run.i+1>=run.n?'See results':'Next question')+'</button>';
+      $('dreveal').innerHTML='<p class="jask">Deepest answers: <b>'+deepest.slice(0,3).map(esc).join(', ')+'</b><br>Most common: '+deepest.slice(-3).reverse().map(esc).join(', ')+'</p><button class="big next" id="dnext">'+(run.i+1>=run.n?'See results':'Next question')+'</button>';
       run.i++;$('dnext').onclick=()=>{if(run&&!run.dead)next()}};
     $('df').onsubmit=e=>{e.preventDefault();if(done)return;const v=inp.value.trim();if(!v)return;
       const n=findName(v,valid);
       if(!n){$('fb').textContent='We don’t know “'+v+'” (or it matches more than one player). Try a full name.';return}
       end(n)};
-    run.iv=setInterval(()=>{left--;const t=$('tm');if(t)t.style.width=(100*left/(secs*10))+'%';if(left<=0)end(null,'Time ran out.')},100);
+    left=countdown(secs,()=>end(null,'Time ran out.'));
   };
   next();
 }

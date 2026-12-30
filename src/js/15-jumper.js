@@ -105,17 +105,17 @@ function jumper(){
     const sh=pickUnseen(SHOTS,x=>'S#'+x[1],x=>x[0]>=lo&&x[0]<=hi),[,name,F,hints]=sh;
     const o=shuf([name,...shuf(SHOTS.filter(x=>x!==sh&&x[0]>=lo&&x[0]<=hi+(d>=2?1:0))).slice(0,nOpt-1).map(x=>x[1])]);
     let shown=d===0?1:0,done=0,t0=performance.now();const me=run;
-    S.innerHTML=head('<span class="chip">Shot '+(run.i+1)+'/'+run.n+'</span><span class="chip">'+run.pts+' pts</span><span class="chip" id="jw"></span>')+'<div class="qbox" style="max-width:860px"><canvas id="jcv" width="820" height="500" style="width:100%;height:auto;border-radius:14px;display:block" aria-label="A silhouette taking a signature jump shot"></canvas><div class="q" style="margin-top:12px">Whose jump shot is this?</div><ol class="clues" id="jh"></ol><div class="opts">'+o.map(x=>'<button class="opt">'+esc(x)+'</button>').join('')+'</div><div class="row" style="margin-top:12px"><button class="ghost" id="jhint"></button><button class="ghost" id="jrep">↻ Replay</button></div><div class="fb" id="fb"></div></div>';
+    S.innerHTML=head('<span class="chip">Shot '+(run.i+1)+'/'+run.n+'</span><span class="chip">'+run.pts+' pts</span><span class="chip" id="jw"></span>')+'<div class="qbox jumpbox"><canvas id="jcv" width="820" height="500" aria-label="A silhouette taking a signature jump shot"></canvas><div class="q" style="margin-top:12px">Whose jump shot is this?</div><ol class="clues" id="jh"></ol><div class="opts">'+o.map(x=>'<button class="opt">'+esc(x)+'</button>').join('')+'</div><div class="row" style="margin-top:12px"><button class="ghost" id="jhint"></button><button class="ghost" id="jrep">↻ Replay</button></div><div class="fb" id="fb" role="status"></div></div>';
     const paintH=()=>{$('jh').innerHTML=hints.slice(0,shown).map(x=>'<li>'+esc(x)+'</li>').join('');const b=$('jhint');b.disabled=done||shown>=hints.length;b.textContent=shown>=hints.length?'No more hints':'💡 Hint (−1 pt)';$('jw').textContent='Worth '+Math.max(1,3-(shown-(d===0?1:0)))+' pts'};
     paintH();$('jhint').onclick=()=>{if(shown<hints.length){shown++;paintH()}};$('jrep').onclick=()=>{t0=performance.now()};
     const cv=$('jcv'),c=cv.getContext('2d');
     const frame=now=>{if(run!==me||me.dead||!$('jcv'))return;jumperScene(c,F,(now-t0)/1000);me.raf=requestAnimationFrame(frame)};me.raf=requestAnimationFrame(frame);
     const bs=[...S.querySelectorAll('.opt')];
-    bs.forEach(b=>b.onclick=()=>{if(done)return;const pts=b.textContent===name?Math.max(1,3-(shown-(d===0?1:0))):0;done=1;shown=hints.length;paintH();
+    bs.forEach(b=>b.onclick=()=>{if(done)return;const pts=b.textContent===name?Math.max(1,3-(shown-(d===0?1:0))):0;done=1;shown=hints.length;paintH();fx(pts?'good':'bad');
       bs.forEach(x=>{x.disabled=true;if(x.textContent===name)x.classList.add('good')});
       if(pts){run.score++;run.pts+=pts;const g=pts*10*m;run.xp+=g;$('fb').textContent='Correct! That’s '+name+'. +'+pts+' pts · +'+Math.round(g)+' XP'}else{b.classList.add('badx');$('fb').textContent='Not quite. That was '+name+'’s jumper.'}
       if(PHOTO[name])$('fb').insertAdjacentHTML('afterend','<div class="wphoto">'+photoFig(name)+'</div>');
-      $('fb').insertAdjacentHTML('afterend','<button class="big" id="jnext" style="margin-top:10px">'+(run.i+1>=run.n?'See results':'Next shot')+'</button>');
+      $('fb').insertAdjacentHTML('afterend','<button class="big next" id="jnext">'+(run.i+1>=run.n?'See results':'Next shot')+'</button>');
       run.i++;$('jnext').onclick=()=>{if(run===me&&!me.dead){cancelAnimationFrame(me.raf);next()}}});
   };
   next();

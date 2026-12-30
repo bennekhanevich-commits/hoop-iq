@@ -6,23 +6,23 @@ const photoFig=n=>PHOTO[n]?'<figure class="pfig"><img src="'+esc(PHOTO[n][0])+'"
 const fillCredits=()=>{const l=document.getElementById('credlist');if(l&&!l.children.length)l.innerHTML=Object.keys(PHOTO).sort().map(n=>'<li>'+esc(n)+': '+credit(n)+'</li>').join('')};
 fillCredits();document.addEventListener('DOMContentLoaded',fillCredits);
 /* when a photo is showing, wait for the player to tap Next instead of moving on by itself */
-const nextBtn=(fn,last)=>{const me=run,f=$('fb');if(!f)return;f.insertAdjacentHTML('afterend','<button class="big" id="pnext" style="margin-top:10px">'+(last?'See results':'Next ›')+'</button>');const b=$('pnext');b.focus({preventScroll:true});b.onclick=()=>{if(run===me&&!me.dead)fn()}};
+const nextBtn=(fn,last)=>{const me=run,f=$('fb');if(!f)return;f.insertAdjacentHTML('afterend','<button class="big next" id="pnext">'+(last?'See results':'Next ›')+'</button>');const b=$('pnext');b.focus({preventScroll:true});b.onclick=()=>{if(run===me&&!me.dead)fn()}};
 function jersey(){
   const d=di(),secs=[15,12,10,8][d],m=DIFFS[d].m;
   run={i:0,score:0,xp:0,n:10};
   const next=()=>{
     if(run.i>=run.n)return finish(run.score+'/'+run.n,run.score>=8?'You know your numbers.':run.score>=5?'Not bad at all.':'Study those jerseys and run it back.');
     const Q=jerseyQ(d),[,name,,team,yrs]=Q.j,c=TC[team],fig=num=>'<svg class="jfig" viewBox="-140 -205 280 495" role="img" aria-label="'+esc(name)+' in a '+esc(team)+' jersey">'+jerseySVG(c[0],c[1],c[2],team,num,skinOf(name),c[3],LOOK[name])+'</svg>';
-    let left=secs*10,done=0;
-    S.innerHTML=head('<span class="chip">Player '+(run.i+1)+'/'+run.n+'</span><span class="chip">Score '+run.score+'</span>')+'<div class="qbox jbox"><div class="timer"><i id="tm"></i></div><div class="jrow"><div id="jf">'+fig(null)+'</div><div class="jside"><div class="jname">'+esc(name)+'</div><div class="jteam">'+esc(team)+(yrs?' · '+yrs:'')+'</div><p class="jask">What number is hidden on the jersey?</p><div class="jopts">'+Q.o.map(o=>'<button class="opt">'+esc(o)+'</button>').join('')+'</div><div class="fb" id="fb"></div></div></div></div>';
+    let done=0,left;
+    S.innerHTML=head('<span class="chip">Player '+(run.i+1)+'/'+run.n+'</span><span class="chip">Score '+run.score+'</span>')+'<div class="qbox jbox"><div class="timer"><i id="tm"></i></div><div class="jrow"><div id="jf">'+fig(null)+'</div><div class="jside"><div class="jname">'+esc(name)+'</div><div class="jteam">'+esc(team)+(yrs?' · '+yrs:'')+'</div><p class="jask">What number is hidden on the jersey?</p><div class="jopts">'+Q.o.map(o=>'<button class="opt">'+esc(o)+'</button>').join('')+'</div><div class="fb" id="fb" role="status"></div></div></div></div>';
     const bs=[...S.querySelectorAll('.opt')];
     const end=pick=>{if(done)return;done=1;clearInterval(run.iv);bs.forEach(b=>{b.disabled=true;if(b.textContent===Q.a)b.classList.add('good')});
       $('jf').innerHTML=PHOTO[name]?photoFig(name):fig(Q.a);
-      const ok=pick&&pick.textContent===Q.a;if(pick&&!ok)pick.classList.add('badx');
-      if(ok){run.score++;const g=(10+Math.round(left/10))*m;run.xp+=g;$('fb').textContent='Correct! #'+Q.a+' · +'+Math.round(g)+' XP'}else $('fb').textContent=(pick?'Not quite. ':'Time! ')+name+' wore #'+Q.a;
+      const ok=pick&&pick.textContent===Q.a;fx(ok?'good':'bad');if(pick&&!ok)pick.classList.add('badx');
+      if(ok){run.score++;const g=(10+Math.round(left()/10))*m;run.xp+=g;$('fb').textContent='Correct! #'+Q.a+' · +'+Math.round(g)+' XP'}else $('fb').textContent=(pick?'Not quite. ':'Time! ')+name+' wore #'+Q.a;
       run.i++;if(PHOTO[name])nextBtn(next,run.i>=run.n);else later(next,ok?1100:1900)};
     bs.forEach(b=>b.onclick=()=>end(b));
-    run.iv=setInterval(()=>{left--;const t=$('tm');if(t)t.style.width=(100*left/(secs*10))+'%';if(left<=0)end(null)},100);
+    left=countdown(secs,()=>end(null));
   };
   next();
 }
