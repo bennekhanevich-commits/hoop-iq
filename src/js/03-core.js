@@ -24,6 +24,28 @@ const owns=id=>P.own.includes('all')||P.own.includes(id);
 const open=o=>lvInfo().l>=o.lv||owns(o.id);
 let sel={g:'trivia',d:'rookie'};
 
+/* ---------- feedback: short synth sounds and a light vibration ---------- */
+let AC=null;
+function fx(kind){
+  if(P.quiet)return;
+  try{navigator.vibrate?.({good:18,bad:[30,40,30],swish:[12,30,40],tap:6}[kind]||0)}catch(e){}
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+    const note=(hz,at,len,vol=.07,type='triangle',to)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+at;o.type=type;o.frequency.setValueAtTime(hz,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+len);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+len+.02)};
+    if(kind==='good'){note(523,0,.12);note(784,.08,.2)}
+    if(kind==='bad')note(196,0,.28,.07,'sawtooth',110);
+    if(kind==='tap')note(320,0,.05,.03);
+    if(kind==='win')[523,659,784,1047].forEach((h,i)=>note(h,i*.09,.28));
+    if(kind==='swish'){const n=AC.sampleRate*.28|0,bf=AC.createBuffer(1,n,AC.sampleRate),d=bf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();fl.type='bandpass';fl.frequency.value=3200;g.gain.value=.16;s.buffer=bf;s.connect(fl).connect(g).connect(AC.destination);s.start()}
+  }catch(e){}
+}
+/* one countdown for every timed question. It waits while the app is in the background. Returns the tenths of a second left. */
+function countdown(secs,onEnd){
+  let left=secs*10;
+  run.iv=setInterval(()=>{if(document.hidden)return;left--;const t=$('tm');if(t){t.style.width=100*left/(secs*10)+'%';t.classList.toggle('low',left<=secs*2.5)}if(left<=0)onEnd()},100);
+  return()=>left;
+}
+
 function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
 function dlg(title,body,btns){$('dT').textContent=title;$('dB').textContent=body;$('dR').innerHTML='';btns.forEach(b=>{const x=document.createElement(b.href?'a':'button');x.textContent=b.t;x.className=b.c||'ghost';if(b.href){x.href=b.href;x.target='_blank';x.rel='noopener';x.style.cssText='display:inline-flex;align-items:center;padding:10px 18px;border-radius:12px;text-decoration:none;font-weight:700'}x.onclick=()=>{$('dlg').close();b.f?.()};$('dR').append(x)});$('dlg').showModal()}
 

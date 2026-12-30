@@ -12,30 +12,35 @@ function art(k){
   k:'<text x="26" y="86" font-family="Anton" font-size="64" fill="#3d2f25">1946</text><text x="30" y="82" font-family="Anton" font-size="64" fill="#ff6b1a" opacity=".9">1946</text><circle cx="270" cy="60" r="34" fill="none" stroke="#f6ecdf" stroke-width="4"/><path d="M294 84 L322 112" stroke="#f6ecdf" stroke-width="7" stroke-linecap="round"/><text x="258" y="74" font-family="Anton" font-size="36" fill="#f6ecdf">?</text>',
   h:'<rect x="0" y="100" width="340" height="20" fill="#7a4c24"/><rect x="292" y="22" width="6" height="56" fill="#fffaf2"/><ellipse cx="276" cy="60" rx="16" ry="4" fill="none" stroke="#ff6b1a" stroke-width="3"/><path d="M118 34 Q190 -18 268 52" stroke="#ff9a4d" stroke-dasharray="4 7" fill="none" stroke-width="2.5"/><g fill="#0d0907" stroke="#ff6b1a55" stroke-width="1.5"><circle cx="98" cy="30" r="9"/><path d="M92 40 L104 40 L108 72 L88 72Z"/><path d="M103 44 L112 24 L117 26 L109 48Z"/><path d="M90 72 L84 100 L90 100 L96 76Z M104 72 L112 94 L106 98 L98 76Z"/></g><circle cx="118" cy="26" r="7" fill="#ff6b1a"/>',
   b:'<rect x="30" y="30" width="120" height="60" rx="12" fill="#1f9d55"/><text x="58" y="72" font-family="Anton" font-size="30" fill="#fff">TRUE</text><rect x="170" y="30" width="130" height="60" rx="12" fill="#d7263d"/><text x="194" y="72" font-family="Anton" font-size="30" fill="#fff">FALSE</text>'}[k];
-  return '<svg viewBox="0 0 340 120" aria-hidden="true" preserveAspectRatio="xMidYMid slice">'+s+'</svg>';
+  return '<svg viewBox="0 0 340 120" aria-hidden="true" preserveAspectRatio="xMidYMid meet">'+s+'</svg>';
 }
 
 /* ---------- paint menus ---------- */
 function lockTxt(o){return open(o)?'':'<span class="lock">🔒 Level '+o.lv+'</span>'}
 function paint(){
   const L=lvInfo();$('lv').textContent='LV '+L.l;$('xpb').style.width=(100*L.x/L.n)+'%';$('xpt').textContent=L.x+'/'+L.n+' XP';
-  $('games').innerHTML=GAMES.map(g=>'<button class="game'+(sel.g===g.id?' sel':'')+(open(g)?'':' locked')+'" data-g="'+g.id+'">'+art(g.art)+lockTxt(g)+'<div class="t"><h3>'+g.n+'</h3><p>'+g.d+(P.best[g.id]!=null?' Best: '+P.best[g.id]:'')+'</p></div></button>').join('');
-  $('diffs').innerHTML=DIFFS.map(d=>'<button class="diff'+(sel.d===d.id?' sel':'')+(open(d)?'':' locked')+'" data-d="'+d.id+'"><span class="dn">'+d.n+'</span><small>'+d.d+' · XP ×'+d.m+'</small>'+lockTxt(d)+'</button>').join('');
+  $('games').innerHTML=GAMES.map(g=>'<button class="game'+(open(g)?'':' locked')+'" data-g="'+g.id+'">'+art(g.art)+lockTxt(g)+'<div class="t"><h3>'+g.n+'</h3><p>'+g.d+'</p>'+(P.best[g.id]!=null?'<span class="best">Best '+P.best[g.id]+'</span>':'')+'</div></button>').join('');
+  $('diffs').innerHTML=DIFFS.map(d=>'<button aria-pressed="'+(sel.d===d.id)+'" class="diff'+(sel.d===d.id?' sel':'')+(open(d)?'':' locked')+'" data-d="'+d.id+'"><span class="dn">'+d.n+'</span><small>'+d.d+' <b>XP&nbsp;×'+d.m+'</b></small>'+lockTxt(d)+'</button>').join('');
   const g=GAMES.find(x=>x.id===sel.g),d=DIFFS.find(x=>x.id===sel.d);
-  $('pick').textContent=g.n+' on '+d.n;
+  $('gsT').textContent=g.n;$('gsA').innerHTML=art(g.art);$('pick').textContent=g.d+(P.best[g.id]!=null?' Your best: '+P.best[g.id]+'.':'');$('start').textContent='Start on '+d.n;
   $('items').innerHTML=ITEMS.map(i=>'<div class="item'+(i.best?' best':'')+'"><h3>'+i.n+'</h3><div class="pr">'+i.p+'</div><p>'+i.d+'</p>'+(owns(i.id)?'<div class="own">✓ Unlocked</div>':'<button data-buy="'+i.id+'">Buy '+i.p+'</button>')+'</div>').join('');
   const marks=[...GAMES,...DIFFS].filter(o=>o.lv>1).sort((a,b)=>a.lv-b.lv);
   let tot=0;const rows=[];for(let l=1;l<=15;l++){const m=marks.filter(o=>o.lv===l);if(m.length||l===1||l%5===0)rows.push('<div><b>Level '+l+'</b><span>'+(l===1?'Trivia Quiz, Stat Math, Rookie, Pro':m.length?'Unlocks '+m.map(o=>o.n).join(', '):'Bragging rights')+' · '+tot+' XP'+(L.l>=l?' ✓':'')+'</span></div>');tot+=need(l)}
   $('road').innerHTML=rows.join('');
   paintDaily();
 }
-function lockedMsg(o,buyId){dlg(o.n+' is locked','Reach level '+o.lv+' to unlock it for free, or unlock it now in the shop.',[{t:'Keep playing'},{t:'Go to shop',c:'big',f:()=>buy(buyId)}])}
+function lockedMsg(o,buyId){dlg(o.n+' is locked','Reach level '+o.lv+' to unlock it for free, or unlock it now in the shop.',[{t:'Keep playing'},{t:'Go to shop',c:'big',f:()=>{$('gs').close();buy(buyId)}}])}
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-g]'),d=e.target.closest('[data-d]'),b=e.target.closest('[data-buy]');
-  if(g){const o=GAMES.find(x=>x.id===g.dataset.g);if(!open(o))return lockedMsg(o,o.id);sel.g=o.id;paint()}
+  if(g){const o=GAMES.find(x=>x.id===g.dataset.g);if(!open(o))return lockedMsg(o,o.id);sel.g=o.id;if(!open(DIFFS[di()]))sel.d='rookie';paint();$('gs').showModal();$('start').focus({preventScroll:true})}
   if(d){const o=DIFFS.find(x=>x.id===d.dataset.d);if(!open(o))return lockedMsg(o,o.id);sel.d=o.id;paint()}
   if(b)buy(b.dataset.buy);
+  if(e.target.closest('[data-close]'))e.target.closest('dialog').close();
 });
+/* tapping outside a dialog closes it */
+document.querySelectorAll('dialog').forEach(x=>x.addEventListener('pointerdown',e=>{if(e.target!==x)return;const r=x.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)x.close()}));
+/* light up the menu item for the part of the page on screen */
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});['play','shop','levels'].forEach(i=>io.observe($(i)))}
 function buy(id){
   const it=ITEMS.find(i=>i.id===id);
   if(PAY[id])dlg('Buy '+it.n+' for '+it.p,'You\'ll pay securely on a Stripe checkout page in a new tab. Your unlock is applied when you come back after paying.',[{t:'Cancel'},{t:'Pay '+it.p,c:'big',href:PAY[id]}]);
