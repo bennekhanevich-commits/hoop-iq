@@ -73,7 +73,7 @@ function finish(score,line){
 }
 document.addEventListener('click',e=>{
   if(e.target.id==='quit')leave();
-  if(e.target.id==='snd'){P.quiet=P.quiet?0:1;save();e.target.textContent=P.quiet?'🔇':'🔊';e.target.setAttribute('aria-pressed',!P.quiet);fx('good')}
+  if(e.target.id==='snd'){P.quiet=P.quiet?0:1;save();e.target.textContent=P.quiet?'🔇':'🔊';e.target.setAttribute('aria-pressed',!P.quiet);fx('good');$('stage').focus({preventScroll:true})}
 });
 /* keyboard: 1-9 answers, Enter goes on, H hint, Esc closes the game */
 addEventListener('keydown',e=>{

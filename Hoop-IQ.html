@@ -219,14 +219,14 @@ canvas{display:block;width:100%;border-radius:16px;background:#231914;touch-acti
 #jcv{height:auto;max-width:min(100%,calc((100dvh - 490px)*1.64));min-width:min(100%,250px);margin:0 auto}
 .jumpbox .q{text-align:center;margin:14px 0 10px}.jumpbox .clues{margin-bottom:12px}
 .court{position:relative;width:min(100%,calc((100dvh - 210px)*1.7));aspect-ratio:1.7;margin:auto;border-radius:18px;overflow:hidden;background:#120c0a;cursor:pointer;user-select:none;-webkit-user-select:none}
-.court canvas{height:100%;border-radius:0}
+.court canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:0}
 .court+.fb{text-align:center;margin-top:10px}
 .meter{position:absolute;left:5%;right:5%;bottom:22px;height:26px;border-radius:13px;background:#120c0acc;box-shadow:0 0 0 2px #ffffff2e}
 .meter .z{position:absolute;top:0;bottom:0;background:#1f9d55;border-radius:6px}.meter .z b{position:absolute;left:33.3%;width:33.4%;top:0;bottom:0;background:#7be3a4;border-radius:4px}
 .meter .nd{position:absolute;top:-8px;bottom:-8px;width:6px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 1px 5px #000a}
 .cmsg{position:absolute;left:0;right:0;top:16px;text-align:center;font:400 clamp(30px,5vw,48px)/1.1 Anton,Impact,sans-serif;color:#fff;text-shadow:0 2px 12px #000d;opacity:0;transform:translateY(-8px);transition:.2s}.cmsg.on{opacity:1;transform:none}.cmsg.ok{color:#8df0b4}.cmsg.no{color:#ffb38a}
 .res{text-align:center;margin:auto;padding:24px 0;width:100%;max-width:560px}
-.lvres{display:flex;align-items:center;gap:12px;justify-content:center;margin:20px 0;font-weight:700;font-size:15px}.lvres .bar{flex:0 1 220px}
+.lvres{display:flex;align-items:center;gap:12px;justify-content:center;margin:20px 0;font-weight:700;font-size:15px}.lvres .bar{flex:0 1 220px}.lvres span{white-space:nowrap}
 .conf{position:absolute;inset:0;overflow:hidden;pointer-events:none}.conf i{position:absolute;top:-20px;width:9px;height:15px;border-radius:2px;animation:fall 2s ease-in forwards}
 @keyframes fall{to{transform:translateY(105dvh) rotate(720deg)}}
 
@@ -274,7 +274,7 @@ canvas{display:block;width:100%;border-radius:16px;background:#231914;touch-acti
   .jumpbox .q{font-size:20px;margin:10px 0 8px}.jumpbox .opts{margin-top:auto}.jumpbox .clues{font-size:16px;margin-bottom:8px}
   .court{flex:1 1 auto;width:100%;aspect-ratio:auto;min-height:300px;max-height:150vw;margin:12px auto 0}
   .court+.fb{margin-top:8px;font-size:15px}.meter{bottom:26px;height:30px}
-  .conbox .row{display:grid;grid-template-columns:1fr 1fr}.conbox .row .big{grid-column:1/-1}.cgrid{gap:6px}.ct{border-radius:10px}
+  .conbox .row{display:grid;grid-template-columns:repeat(3,1fr)}.conbox .row .ghost{padding-inline:6px}.conbox .row .big{grid-column:1/-1}.cgrid{gap:6px}.ct{border-radius:10px;font-size:clamp(11px,3.15vw,14px);padding-inline:3px;overflow-wrap:normal;word-break:normal;hyphens:none}.ct.long{font-size:clamp(9px,2.6vw,13px);letter-spacing:-.2px}
   .wphoto{justify-content:center}
   .res .row>*{flex:1 1 100%}
 }
@@ -961,7 +961,7 @@ function finish(score,line){
 }
 document.addEventListener('click',e=>{
   if(e.target.id==='quit')leave();
-  if(e.target.id==='snd'){P.quiet=P.quiet?0:1;save();e.target.textContent=P.quiet?'🔇':'🔊';e.target.setAttribute('aria-pressed',!P.quiet);fx('good')}
+  if(e.target.id==='snd'){P.quiet=P.quiet?0:1;save();e.target.textContent=P.quiet?'🔇':'🔊';e.target.setAttribute('aria-pressed',!P.quiet);fx('good');$('stage').focus({preventScroll:true})}
 });
 /* keyboard: 1-9 answers, Enter goes on, H hint, Esc closes the game */
 addEventListener('keydown',e=>{
@@ -1149,7 +1149,7 @@ function connect(){
   const draw=()=>{
     const open=run.told.filter(k=>!run.found.some(g=>g.k===k));
     const solved=run.found.map((g,i)=>'<div class="cg" style="background:'+GCOL[i]+'"><b>'+esc(g.k)+'</b><span>'+g.ns.map(esc).join(' · ')+'</span></div>').join('');
-    S.innerHTML=head('<span class="chip">'+run.found.length+'/4 groups</span><span class="chip">Mistakes left '+'●'.repeat(lives-run.miss)+'</span>')+'<div class="qbox conbox"><p class="jask" style="margin-top:0">Find 4 groups of 4 players that share something. Stuck? Tap Hint.</p>'+(open.length?'<div class="hints">💡 Groups to find: '+open.map(k=>'<span class="hchip" style="border-color:'+GCOL[G.findIndex(g=>g.k===k)]+'">'+esc(k)+'</span>').join('')+'</div>':'')+solved+'<div class="cgrid">'+run.tiles.map(n=>'<button class="ct'+(run.sel.includes(n)?' on':'')+'"'+(run.pins[n]!=null?' style="box-shadow:inset 0 -6px 0 '+GCOL[run.pins[n]]+'"':'')+'>'+esc(n)+'</button>').join('')+'</div><div class="row" style="margin-top:12px"><button class="big" id="csub"'+(run.sel.length===4?'':' disabled')+'>Submit</button><button class="ghost" id="cshu">Shuffle</button><button class="ghost" id="cclr">Deselect</button><button class="ghost" id="chint">💡 Hint</button></div><div class="fb" id="fb" role="status">'+(run.msg||'')+'</div></div>';
+    S.innerHTML=head('<span class="chip">'+run.found.length+'/4 groups</span><span class="chip">Mistakes left '+'●'.repeat(lives-run.miss)+'</span>')+'<div class="qbox conbox"><p class="jask" style="margin-top:0">Find 4 groups of 4 players that share something. Stuck? Tap Hint.</p>'+(open.length?'<div class="hints">💡 Groups to find: '+open.map(k=>'<span class="hchip" style="border-color:'+GCOL[G.findIndex(g=>g.k===k)]+'">'+esc(k)+'</span>').join('')+'</div>':'')+solved+'<div class="cgrid">'+run.tiles.map(n=>'<button class="ct'+(/\S{12,}/.test(n)?' long':'')+(run.sel.includes(n)?' on':'')+'"'+(run.pins[n]!=null?' style="box-shadow:inset 0 -6px 0 '+GCOL[run.pins[n]]+'"':'')+'>'+esc(n)+'</button>').join('')+'</div><div class="row" style="margin-top:12px"><button class="big" id="csub"'+(run.sel.length===4?'':' disabled')+'>Submit</button><button class="ghost" id="cshu">Shuffle</button><button class="ghost" id="cclr">Deselect</button><button class="ghost" id="chint">💡 Hint</button></div><div class="fb" id="fb" role="status">'+(run.msg||'')+'</div></div>';
     S.querySelectorAll('.ct').forEach(b=>b.onclick=()=>{const n=b.textContent,i=run.sel.indexOf(n);if(i>=0)run.sel.splice(i,1);else if(run.sel.length<4)run.sel.push(n);run.msg='';fx('tap');draw()});
     $('cshu').onclick=()=>{run.tiles=shuf(run.tiles);draw()};$('cclr').onclick=()=>{run.sel=[];draw()};
     $('csub').onclick=submit;$('chint').onclick=hint;
